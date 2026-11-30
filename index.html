@@ -1,17 +1,17 @@
 <!doctype html>
-<html lang="fr" data-theme="light">
+<html lang="en" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Victorien Bouvet — e-Portfolio (ENSEEIHT 3EA)</title>
+    <title>Florentin Joubert — e-Portfolio (ENSEEIHT MF2E)</title>
     <meta
       name="description"
-      content="e-Portfolio : projets, frise antichronologique, CV FR/EN, mobilité, engagement, sports."
+      content="Engineering e-Portfolio of Florentin Joubert — ENSEEIHT MF2E Apprentice at CEA: projects, career, international mobility, passions, and civic engagement."
     />
-    <meta name="author" content="Victorien Bouvet" />
+    <meta name="author" content="Florentin Joubert" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
 
     <style>
@@ -27,11 +27,14 @@
         --radius: 18px;
         --shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
         --card-border: rgba(255, 255, 255, 0.1);
-        --h1: clamp(28px, 6vw, 56px);
-        --h2: clamp(20px, 4vw, 30px);
-        --lead: clamp(15px, 3.5vw, 19px);
+        --h1: clamp(28px, 5vw, 48px);
+        --h2: clamp(20px, 3.5vw, 28px);
+        --lead: clamp(15px, 2.5vw, 18px);
         --nav-underline: #2997ff;
         --linkedin: #0a66c2;
+        --todo-bg: rgba(245, 158, 11, 0.12);
+        --todo-border: rgba(245, 158, 11, 0.55);
+        --todo-text: #fbbf24;
       }
 
       [data-theme="light"] {
@@ -44,6 +47,9 @@
         --shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
         --card-border: rgba(0, 0, 0, 0.12);
         --nav-underline: #0071e3;
+        --todo-bg: rgba(245, 158, 11, 0.1);
+        --todo-border: rgba(217, 119, 6, 0.5);
+        --todo-text: #b45309;
       }
 
       *,
@@ -96,7 +102,7 @@
         padding: 18px;
       }
 
-      /* Navigation principale. */
+      /* Navigation principale */
       header.nav {
         position: sticky;
         top: 0;
@@ -146,13 +152,13 @@
         width: 10px;
         height: 10px;
         border-radius: 50%;
-        background: linear-gradient(145deg, #7c5cff, #22d3ee);
-        box-shadow: 0 0 0 6px #7c5cff22;
+        background: linear-gradient(145deg, #1f3a5f, #22d3ee);
+        box-shadow: 0 0 0 6px #2997ff22;
       }
 
       nav ul {
         display: flex;
-        gap: 12px;
+        gap: 6px;
         margin: 0;
         padding: 0;
         list-style: none;
@@ -161,18 +167,20 @@
       nav a {
         position: relative;
         display: block;
-        padding: 10px 12px;
+        padding: 8px 10px;
         border-radius: 12px;
         color: var(--text);
+        font-size: 15px;
         opacity: 0.95;
+        white-space: nowrap;
       }
 
       nav a::after {
         content: "";
         position: absolute;
-        right: 12px;
-        bottom: 6px;
-        left: 12px;
+        right: 10px;
+        bottom: 5px;
+        left: 10px;
         height: 2px;
         background: var(--nav-underline);
         transform: scaleX(0);
@@ -206,18 +214,22 @@
       .btn {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
         gap: 8px;
-        padding: 10px 14px;
+        padding: 9px 14px;
         border: 1px solid var(--card-border);
         border-radius: 999px;
         background: var(--elev);
         color: var(--text);
+        font-size: 14px;
+        font-weight: 500;
         transition: transform 0.2s ease, box-shadow 0.2s ease;
       }
 
       .btn:hover {
         transform: translateY(-1px);
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+        text-decoration: none;
       }
 
       .btn.primary {
@@ -238,65 +250,102 @@
 
       .btn.icononly {
         justify-content: center;
-        width: 40px;
-        height: 40px;
-        padding: 10px;
+        width: 38px;
+        height: 38px;
+        padding: 9px;
       }
 
       select {
-        padding: 8px 12px;
+        padding: 7px 10px;
         border: 1px solid var(--card-border);
         border-radius: 14px;
         appearance: none;
         background: var(--elev);
         color: var(--text);
-        box-shadow: var(--shadow);
+        font-size: 14px;
         cursor: pointer;
-      }
-
-      [data-theme="light"] select {
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
       }
 
       .icon,
       .icon svg {
         display: block;
-        width: 18px;
-        height: 18px;
+        width: 17px;
+        height: 17px;
       }
 
       .icon {
-        flex: 0 0 18px;
+        flex: 0 0 17px;
       }
 
-      /* Structure et composants communs. */
+      /* Structure et composants communs */
       .card {
-        padding: 20px;
+        padding: 22px;
         border: 1px solid var(--card-border);
         border-radius: var(--radius);
         background: var(--surface);
         box-shadow: var(--shadow);
       }
 
+      .subcard {
+        padding: 16px;
+        border: 1px solid var(--card-border);
+        border-radius: 14px;
+        background: var(--elev);
+      }
+
       .chip {
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        padding: 6px 12px;
+        padding: 5px 12px;
         border: 1px solid var(--card-border);
         border-radius: 999px;
+        font-size: 13px;
+        font-weight: 500;
         color: var(--muted);
+      }
+
+      .tag {
+        display: inline-block;
+        padding: 3px 10px;
+        margin: 2px 4px 2px 0;
+        border: 1px solid var(--card-border);
+        border-radius: 999px;
+        font-size: 12px;
+        color: var(--muted);
+        background: var(--elev);
+      }
+
+      /* Encadré marqueur pour les éléments à compléter */
+      .todo-marker {
+        margin-top: 12px;
+        padding: 12px 14px;
+        border: 1px dashed var(--todo-border);
+        border-radius: 12px;
+        background: var(--todo-bg);
+        color: var(--todo-text);
+        font-size: 14px;
+      }
+
+      .todo-marker strong {
+        display: inline-block;
+        margin-bottom: 2px;
       }
 
       h1 {
         margin: 10px 0 8px;
         font-size: var(--h1);
-        line-height: 1.08;
+        line-height: 1.1;
       }
 
       .h2 {
         margin: 0 0 10px;
         font-size: var(--h2);
+      }
+
+      .h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
       }
 
       .lead {
@@ -327,15 +376,31 @@
       }
 
       .section {
-        padding: 22px 0;
+        padding: 18px 0;
       }
 
       .hero-actions {
-        margin-top: 10px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 14px;
       }
 
-      .civic-trip {
-        margin-top: 16px;
+      .profile-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 12px;
+      }
+
+      .avatar {
+        width: 84px;
+        height: 84px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--nav-underline);
+        background: var(--elev);
+        flex-shrink: 0;
       }
 
       footer {
@@ -363,11 +428,7 @@
         color: var(--text);
       }
 
-      .footer-links .icon {
-        opacity: 0.9;
-      }
-
-      /* Présentation d'accueil. */
+      /* Hero & Vidéo Pitch */
       .hero {
         position: relative;
         isolation: isolate;
@@ -380,7 +441,7 @@
         z-index: -1;
         height: 220px;
         border-radius: 40px;
-        background: linear-gradient(135deg, #7cc3ff33, #2997ff22);
+        background: linear-gradient(135deg, #1f3a5f33, #2997ff22);
         filter: blur(20px);
         pointer-events: none;
       }
@@ -390,11 +451,12 @@
         width: 100%;
         aspect-ratio: 16 / 9;
         border-radius: 14px;
+        border: 1px solid var(--card-border);
         background: var(--elev);
         object-fit: contain;
       }
 
-      /* Frise académique. */
+      /* Frise académique & professionnelle */
       .tl {
         position: relative;
         padding-left: 22px;
@@ -412,8 +474,8 @@
 
       .tli {
         position: relative;
-        margin: 0 0 16px;
-        padding: 12px 12px 12px 16px;
+        margin: 0 0 14px;
+        padding: 12px 14px 12px 16px;
         border: 1px solid var(--card-border);
         border-radius: 14px;
         background: var(--surface);
@@ -436,7 +498,7 @@
           color-mix(in oklab, var(--nav-underline) 30%, transparent);
       }
 
-      /* Projets : cadres stables et survol discret des images. */
+      /* Projets */
       .project-list {
         display: grid;
         gap: 16px;
@@ -459,7 +521,7 @@
       }
 
       .project-summary {
-        margin: 0 0 8px;
+        margin: 0 0 10px;
       }
 
       .back-link {
@@ -496,39 +558,14 @@
         object-fit: contain;
       }
 
-      @supports not (aspect-ratio: 16 / 9) {
-        .media-frame::before {
-          content: "";
-          display: block;
-          padding-top: 56.25%;
-        }
-
-        .media-frame img {
-          position: absolute;
-          inset: 0;
-        }
-      }
-
       @media (hover: hover) {
         .project:hover {
-          box-shadow: 0 32px 70px rgba(0, 0, 0, 0.25);
+          box-shadow: 0 32px 70px rgba(0, 0, 0, 0.22);
         }
       }
 
-      @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-        .thumb-link img,
-        .detail-media img {
-          transition: transform 0.35s ease;
-        }
-
-        .thumb-link:hover img,
-        .detail-media:hover img {
-          transform: scale(1.03);
-        }
-      }
-
-      /* Mise en page responsive. */
-      @media (max-width: 960px) {
+      /* Responsive */
+      @media (max-width: 1020px) {
         .cols-2,
         .cols-3 {
           grid-template-columns: minmax(0, 1fr);
@@ -541,9 +578,7 @@
         .wrap {
           padding: 14px;
         }
-      }
 
-      @media (max-width: 900px) {
         .burger {
           display: flex;
         }
@@ -574,7 +609,7 @@
         }
       }
 
-      /* Animations d'apparition des blocs. */
+      /* Animations */
       @media (prefers-reduced-motion: no-preference) {
         .fade {
           opacity: 0;
@@ -601,29 +636,17 @@
         .timeline .tli:nth-child(1) {
           transition-delay: 0.05s;
         }
-
         .timeline .tli:nth-child(2) {
-          transition-delay: 0.15s;
+          transition-delay: 0.12s;
         }
-
         .timeline .tli:nth-child(3) {
-          transition-delay: 0.25s;
+          transition-delay: 0.19s;
         }
-
         .timeline .tli:nth-child(4) {
-          transition-delay: 0.35s;
+          transition-delay: 0.26s;
         }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .btn,
-        .project,
-        nav a::after {
-          transition: none;
-        }
-
-        .btn:hover {
-          transform: none;
+        .timeline .tli:nth-child(5) {
+          transition-delay: 0.33s;
         }
       }
     </style>
@@ -634,27 +657,29 @@
       <div class="nav-inner">
         <div class="brand">
           <span class="dot" aria-hidden="true"></span>
-          <a href="#home" id="brand-home">Victorien Bouvet</a>
+          <a href="#welcome" id="brand-home">Florentin Joubert</a>
         </div>
 
         <button
           type="button"
           id="burger"
           class="burger"
-          aria-label="Ouvrir le menu"
+          aria-label="Open menu"
           aria-expanded="false"
           aria-controls="menu"
         >
           ☰
         </button>
 
-        <nav id="menu" aria-label="Principale">
+        <!-- 6 onglets obligatoires CAM L3 FISA -->
+        <nav id="menu" aria-label="Main navigation">
           <ul>
-            <li><a href="#home" id="nav-home">Accueil</a></li>
-            <li><a href="#/projects" id="nav-projects">Projets</a></li>
-            <li><a href="#mobility" id="nav-mobility">Mobilité</a></li>
-            <li><a href="#civic" id="nav-civic">Engagement</a></li>
-            <li><a href="#sports" id="nav-sport">Sports</a></li>
+            <li><a href="#welcome" id="nav-welcome">Welcome</a></li>
+            <li><a href="#/projects" id="nav-projects">Projects</a></li>
+            <li><a href="#/career" id="nav-career">Career</a></li>
+            <li><a href="#mobility" id="nav-mobility">Mobility</a></li>
+            <li><a href="#passions" id="nav-passions">Passions</a></li>
+            <li><a href="#civic" id="nav-civic">Civic Engagement</a></li>
           </ul>
         </nav>
 
@@ -662,18 +687,18 @@
           <a
             id="cvBtn"
             class="btn primary"
-            href="/assets/CV_Victorien_Bouvet_FR.pdf"
+            href="/assets/CV_Florentin_Joubert_EN.pdf"
             download
           >
-            CV (FR)
+            Resume (EN)
           </a>
           <a
             id="lnkHeader"
             class="btn icononly linkedin-link"
-            href="https://www.linkedin.com/in/victorien-bouvet"
+            href="https://www.linkedin.com/in/florentin-joubert/"
             target="_blank"
             rel="noopener"
-            aria-label="Ouvrir LinkedIn"
+            aria-label="View LinkedIn profile"
           >
             <span class="icon" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
@@ -687,36 +712,36 @@
             type="button"
             id="themeBtn"
             class="btn"
-            aria-label="Basculer le thème"
+            aria-label="Toggle theme"
           >
             🌓
           </button>
-          <select id="langSel" aria-label="Langue">
-            <option value="fr" selected>FR</option>
-            <option value="en">EN</option>
+          <select id="langSel" aria-label="Language">
+            <option value="en" selected>EN</option>
+            <option value="fr">FR</option>
           </select>
         </div>
       </div>
     </header>
 
-    <main class="wrap" id="app"><!-- Contenu rendu en JavaScript. --></main>
+    <main class="wrap" id="app"><!-- Rendered via JavaScript --></main>
 
     <noscript>
-      <p class="wrap">Activez JavaScript pour consulter ce portfolio.</p>
+      <p class="wrap">Please enable JavaScript to view this portfolio.</p>
     </noscript>
 
     <footer>
       <small>
-        © <span id="year"></span> Victorien Bouvet — ENSEEIHT 3EA
+        © <span id="year"></span> Florentin Joubert — ENSEEIHT MF2E Apprentice @ CEA
       </small>
       <div class="footer-links">
         <a
           class="linkedin-link"
           id="lnkFooter"
-          href="https://www.linkedin.com/in/victorien-bouvet"
+          href="https://www.linkedin.com/in/florentin-joubert/"
           target="_blank"
           rel="noopener"
-          aria-label="Ouvrir LinkedIn"
+          aria-label="View LinkedIn profile"
         >
           <span class="icon" aria-hidden="true">
             <svg viewBox="0 0 24 24" fill="currentColor" focusable="false">
@@ -726,6 +751,9 @@
             </svg>
           </span>
           <span>LinkedIn</span>
+        </a>
+        <a href="mailto:joubertflorentin00@gmail.com">
+          <span>✉️ joubertflorentin00@gmail.com</span>
         </a>
       </div>
     </footer>
@@ -738,8 +766,9 @@
         const $$ = (selector, scope = document) =>
           Array.from(scope.querySelectorAll(selector));
 
-        // URL LinkedIn utilisée dans tout le portfolio.
-        const linkedInURL = "https://www.linkedin.com/in/victorien-bouvet";
+        const linkedInURL = "https://www.linkedin.com/in/florentin-joubert/";
+        const targetJobURL =
+          "https://www.linkedin.com/jobs/view/4445945120/?alternateChannel=search&eBP=NOT_ELIGIBLE_FOR_CHARGING&refId=%2FWu7qr%2FxWrv9Mo7CMYf30A%3D%3D&trackingId=q3by%2FamxY3DwEfd9Kks%2Byg%3D%3D";
         const placeholderImage = "/assets/placeholder.jpg";
         const linkedInIcon = `
           <span class="icon" aria-hidden="true">
@@ -749,288 +778,236 @@
           </span>
         `;
 
-        /* Données des projets. */
+        /* Projets rédigés selon la méthode STAR (Situation, Tâche, Action, Résultat) */
         const data = {
           projects: [
             {
-              slug: "rf-psu-bench",
-              fr: {
-                title: "Validation d’un prototype d’alimentation RF",
-                summary:
-                  "Automatisation LabVIEW et validation carte d’alimentation RF (McKay Brothers).",
-                body: `
-                  <p><strong>Missions principales :</strong></p>
-                  <ul>
-                    <li>
-                      Test et validation d’un <strong>prototype d’alimentation radio</strong>
-                      pour un <strong>système RF</strong> dans un environnement industriel
-                    </li>
-                    <li>
-                      Analyse des performances électriques et résolution d’anomalies
-                      (signaux, <abbr title="Inter-Integrated Circuit">I²C</abbr>,
-                      mesures de puissance)
-                    </li>
-                    <li>
-                      Conception d’un <strong>banc de test automatisé</strong> sous
-                      <strong>LabVIEW</strong> pour la validation en production
-                    </li>
-                    <li>Déploiement du banc sur site et formation des opérateurs</li>
-                  </ul>
-                  <p class="small">
-                    Stage de fin de DUT — durée : <strong>11 semaines</strong> —
-                    100 % en anglais.<br />
-                    Compétences : test &amp; validation, LabVIEW, protocoles I²C,
-                    documentation technique en anglais.
-                  </p>
-                `,
-              },
+              slug: "cea-energy-management",
+              tags: ["Apprenticeship", "Energy Management", "Thermal & Fluid Systems", "CEA"],
               en: {
-                title: "RF Power Supply Prototype Validation",
+                title: "Energy Management Engineering Apprenticeship — CEA",
                 summary:
-                  "LabVIEW automation & validation for an RF PSU board (McKay Brothers).",
+                  "Ongoing engineering apprenticeship in energy management alongside the ENSEEIHT MF2E curriculum (09/2026 – Present).",
                 body: `
-                  <p><strong>Main tasks:</strong></p>
+                  <p><strong>Situation:</strong> Engineering apprentice in the Energy Management division at the French Alternative Energies and Atomic Energy Commission (CEA), while pursuing the MF2E (Fluid Mechanics, Energetics & Environment) engineering degree at INP-ENSEEIHT.</p>
+                  <p><strong>Task & Objectives:</strong></p>
                   <ul>
-                    <li>
-                      Testing and validation of an <strong>RF power supply</strong>
-                      for a <strong>radio communication system</strong> in an industrial context
-                    </li>
-                    <li>
-                      Performance analysis and debugging (signals,
-                      <abbr title="Inter-Integrated Circuit">I²C</abbr>, power measurements)
-                    </li>
-                    <li>
-                      Design of an <strong>automated LabVIEW test bench</strong>
-                      for production validation
-                    </li>
-                    <li>On-site deployment and operator training</li>
+                    <li>Analyze thermal and energetic system performance across technical installations.</li>
+                    <li>Support energy optimization, instrumentation monitoring, and data-driven engineering diagnostics.</li>
                   </ul>
-                  <p class="small">
-                    Final internship of DUT — <strong>11 weeks</strong> — fully in English.<br />
-                    Skills: test &amp; validation, LabVIEW, I²C protocol, technical documentation.
-                  </p>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — Apprenticeship Details & STAR Results]:</strong><br />
+                    Add 2–3 specific, NDA-compliant bullet points detailing your concrete missions, software/tools used, and measurable outcomes at CEA (after tutor validation). Also replace <code>/assets/projects/cea-apprenticeship/cover.jpg</code> with a generic diagram or photo.
+                  </div>
                 `,
               },
-              media: { cover: "/assets/projects/rf/cover.jpg" },
+              fr: {
+                title: "Alternance Ingénieur — Energy Management (CEA)",
+                summary:
+                  "Alternance en gestion de l'énergie au CEA en parallèle de la formation d'ingénieur MF2E à l'ENSEEIHT (09/2026 – Aujourd'hui).",
+                body: `
+                  <p><strong>Situation :</strong> Élève-ingénieur en alternance en gestion de l'énergie au Commissariat à l'énergie atomique et aux énergies alternatives (CEA), en parallèle du cursus MF2E à l'INP-ENSEEIHT.</p>
+                  <div class="todo-marker">
+                    <strong>[À COMPLÉTER — Missions & Résultats STAR] :</strong><br />
+                    Ajoute 2 à 3 puces concrètes (conformes à la confidentialité CEA) précisant tes missions, outils utilisés et résultats obtenus.
+                  </div>
+                `,
+              },
+              media: { cover: "/assets/projects/cea-apprenticeship/cover.jpg" },
             },
             {
-              slug: "supermarine-mm01",
-              fr: {
-                title:
-                  "Prototype statique Supermarine MM01 — Design & Systèmes électroniques",
-                summary:
-                  "Fabrication additive, essais optiques & support électronique.",
-                body: `
-                  <p>
-                    <strong>Participation au développement du prototype statique</strong>
-                    du Supermarine MM01, destiné à la présentation sur salons.
-                  </p>
-                  <ul>
-                    <li>
-                      Conception, impression 3D (FDM et SLA) et post-traitement de pièces
-                      <strong>techniques et design</strong> à l’échelle 1:1
-                    </li>
-                    <li>
-                      Développement complet du <strong>système optique feu/phare</strong> :
-                      recherche de solutions, prototypage, validation esthétique et fonctionnelle
-                    </li>
-                    <li>
-                      Conception et fabrication de
-                      <strong>l’ensemble du système électronique et électrique</strong> du prototype
-                    </li>
-                    <li>
-                      Gestion du parc d’imprimantes 3D, du pré-traitement à la finition,
-                      et communication avec le modeleur
-                    </li>
-                    <li>
-                      Simulation 3D et gestion du <strong>parc informatique</strong> de l’entreprise
-                    </li>
-                  </ul>
-                  <p>
-                    Projet familial réalisé pendant la période de confinement, alliant rigueur
-                    technique et passion pour le design industriel.<br />
-                    Cette expérience m’a permis de consolider mes compétences en systèmes
-                    électriques et a confirmé mon orientation vers l’électronique appliquée.
-                  </p>
-                `,
-              },
+              slug: "elements-static-testing",
+              tags: ["Materials Testing", "Structural Mechanics", "Test Protocols", "Data Analysis"],
               en: {
-                title:
-                  "Supermarine MM01 Static Prototype — Design & Electronic Systems",
+                title: "Static Mechanical Testing & Protocol Standardization — Elements Materials Technology",
                 summary:
-                  "Additive manufacturing, optical testing & electronic support.",
+                  "Execution of static mechanical testing campaigns, specimen traceability, data processing, and technical reporting (01/2026 – 08/2026).",
                 body: `
-                  <p>
-                    <strong>Development of the static prototype</strong> of the Supermarine MM01,
-                    designed for exhibition purposes.
-                  </p>
+                  <p><strong>Situation:</strong> Worked for 8 months as a Materials Testing Technician at Elements Materials Technology (Colomiers, France) within an industrial testing laboratory serving aerospace and manufacturing sectors.</p>
+                  <p><strong>Task:</strong> Characterize the mechanical behavior of material specimens under static loading while ensuring strict compliance with testing standards and client specifications.</p>
+                  <p><strong>Actions:</strong></p>
                   <ul>
-                    <li>
-                      Design, 3D printing (FDM and SLA), and post-processing of both
-                      <strong>technical and design parts</strong> at full scale (1:1)
-                    </li>
-                    <li>
-                      Full design and prototyping of the
-                      <strong>optical headlight/tail-light system</strong> —
-                      concept, testing, and aesthetic validation
-                    </li>
-                    <li>
-                      Design and production of <strong>all electronic and electrical systems</strong>
-                      for the prototype
-                    </li>
-                    <li>
-                      Management of the 3D printer fleet and coordination with the modeler
-                      throughout the process
-                    </li>
-                    <li>
-                      3D simulations and <strong>IT infrastructure management</strong> for the company
-                    </li>
+                    <li>Executed static mechanical test campaigns on metallic and structural material specimens.</li>
+                    <li>Established and structured a standardized test protocol and per-specimen tracking workflow to eliminate traceability errors.</li>
+                    <li>Processed, validated, and analyzed raw mechanical test datasets (stress-strain behavior, yield/ultimate strength indicators).</li>
+                    <li>Authored comprehensive, client-ready technical test reports.</li>
                   </ul>
-                  <p>
-                    Family project carried out during the lockdown, combining technical rigor
-                    with a strong focus on industrial design.<br />
-                    This experience strengthened my expertise in electrical systems and confirmed
-                    my motivation to specialize in applied electronics.
-                  </p>
+                  <p><strong>Result & Lessons Learned:</strong> Delivered reliable, reproducible test campaigns within tight industrial deadlines and strengthened rigor in experimental mechanics and quality traceability.</p>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — Quantitative Metrics & Visual]:</strong><br />
+                    Optionally add non-confidential figures (e.g., number of specimens/campaigns) and add an illustrative image at <code>/assets/projects/elements/cover.jpg</code>.
+                  </div>
                 `,
               },
-              media: { cover: "/assets/projects/mm01/cover.jpg" },
+              fr: {
+                title: "Essais mécaniques statiques & normalisation de protocoles — Elements Materials Technology",
+                summary:
+                  "Campagnes d'essais statiques sur matériaux, suivi par échantillon, analyse de données et comptes rendus techniques (01/2026 – 08/2026).",
+                body: `
+                  <p><strong>Situation :</strong> Technicien essai matériaux pendant 8 mois chez Elements Materials Technology (Colomiers).</p>
+                  <ul>
+                    <li>Réalisation d'essais mécaniques statiques sur matériaux.</li>
+                    <li>Mise en place d'un protocole d'essai et d'un suivi rigoureux par échantillon.</li>
+                    <li>Traitement et analyse des données expérimentales et rédaction de comptes rendus d'essai.</li>
+                  </ul>
+                `,
+              },
+              media: { cover: "/assets/projects/elements/cover.jpg" },
             },
             {
-              slug: "live-sound",
-              fr: {
-                title: "Régie son — Scouts et Guides de France",
-                summary:
-                  "Behringer X32, réseau Dante, processeurs numériques.",
-                body: `
-                  <p>
-                    <strong>Régie son</strong> pour les <strong>Scouts et Guides de France</strong> :
-                    conception, installation et exploitation de systèmes audio professionnels
-                    pour de nombreux événements.
-                  </p>
-                  <ul>
-                    <li>Systèmes de diffusion APG (line array, subwoofers) et processeurs numériques</li>
-                    <li>Programmation et gestion de réseaux <strong>Dante</strong></li>
-                    <li>
-                      Utilisation des consoles <strong>Behringer X32, Midas M32, Behringer Wing</strong>
-                    </li>
-                    <li>Configuration de Dante Avio, interfaces DI, micros HF Sennheiser</li>
-                    <li>
-                      Conception et animation de <strong>formations techniques</strong>
-                      pour les plus jeunes membres
-                    </li>
-                    <li>Sonorisation de concerts, chorales, cérémonies et événements religieux</li>
-                  </ul>
-                  <p class="small">
-                    Compétences : sonorisation live, mixage, réseau Dante, gestion d’équipe,
-                    transmission du savoir.
-                  </p>
-                `,
-              },
+              slug: "cea-ring-assembly",
+              tags: ["Metrology", "Instrumentation", "R&D Prototyping", "CEA Gramat"],
               en: {
-                title: "Live Sound — Scouts and Guides of France",
+                title: "Mechanical Assembly Protocol Optimization & Multi-Sensor Metrology — CEA Gramat",
                 summary:
-                  "Behringer X32, Dante networking, digital processors.",
+                  "Adaptation of an experimental ring-on-curved-support assembly protocol and multi-sensor instrumentation prototyping (05/2025 – 08/2025).",
                 body: `
-                  <p>
-                    <strong>Live sound engineer</strong> for the
-                    <strong>Scouts and Guides of France</strong>: design, setup, and operation
-                    of professional audio systems for a wide range of events.
-                  </p>
+                  <p><strong>Situation:</strong> 4-month technical internship at CEA Gramat (France) within a specialized R&D laboratory.</p>
+                  <p><strong>Task:</strong> Improve an existing experimental assembly protocol for mounting a ring onto a curved support and adapt measurement procedures to integrate a new instrument.</p>
+                  <p><strong>Actions:</strong></p>
                   <ul>
-                    <li>APG PA systems (line array, subs) and digital processors</li>
-                    <li><strong>Dante</strong> network setup and programming</li>
-                    <li>
-                      Use of <strong>Behringer X32, Midas M32, Behringer Wing</strong> mixing consoles
-                    </li>
-                    <li>
-                      Integration of Dante Avio interfaces, DI boxes, and Sennheiser wireless microphones
-                    </li>
-                    <li>
-                      Design and delivery of <strong>technical training sessions</strong>
-                      for younger volunteers
-                    </li>
-                    <li>Sound reinforcement for concerts, choirs, ceremonies, and religious events</li>
+                    <li>Operated and combined multiple precision sensors: height gauge (measuring column), ultrasonic transducers, touch probes, thermocouples, and dynamometric load cells.</li>
+                    <li>Adapted and upgraded existing experimental protocols to accommodate a new metrology instrument.</li>
+                    <li>Prototyped novel measurement methods to improve assembly repeatability and accuracy.</li>
+                    <li>Coordinated directly with external suppliers and cross-functional lab teams to share technical know-how.</li>
                   </ul>
-                  <p class="small">
-                    Skills: live sound, mixing, Dante networking, team coordination, technical training.
-                  </p>
+                  <p><strong>Result & Lessons Learned:</strong> Validated an upgraded, repeatable assembly and measurement procedure for the laboratory, reinforcing hands-on instrumentation, prototyping, and cross-team communication skills.</p>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — Sanitized Diagram / Photo]:</strong><br />
+                    Add a non-confidential schema or metrology setup image at <code>/assets/projects/cea-gramat/cover.jpg</code>.
+                  </div>
                 `,
               },
-              media: { cover: "/assets/projects/audio/cover.jpg" },
+              fr: {
+                title: "Amélioration d'un protocole d'assemblage sur support courbe — CEA Gramat",
+                summary:
+                  "Instrumentation multi-capteurs, prototypage de méthodes de mesure et optimisation de protocole expérimental (05/2025 – 08/2025).",
+                body: `
+                  <p><strong>Situation :</strong> Stage technicien de 4 mois au CEA de Gramat.</p>
+                  <ul>
+                    <li>Utilisation de capteurs : colonne à mesurer, ultrasons, palpeur, thermocouples, colonne dynamométrique.</li>
+                    <li>Adaptation d'un protocole expérimental pour un nouvel instrument et prototypage de nouvelles méthodes de mesure.</li>
+                    <li>Communication avec les fournisseurs et travail collaboratif en laboratoire.</li>
+                  </ul>
+                `,
+              },
+              media: { cover: "/assets/projects/cea-gramat/cover.jpg" },
+            },
+            {
+              slug: "autonomous-boat",
+              tags: ["3D CAD (Fusion360)", "Fluid Mechanics", "Python / C", "Embedded Systems"],
+              en: {
+                title: "Autonomous Boat Design & Prototyping — IUT Paul Sabatier",
+                summary:
+                  "3D CAD modeling, hydrodynamic study, and Python/C sensor-actuator integration for an autonomous surface vessel (09/2024 – 03/2025).",
+                body: `
+                  <p><strong>Situation:</strong> 6-month tutored engineering project conducted in a multidisciplinary team during the DUT Physical Measurements (MCPC) at IUT Paul Sabatier, Toulouse.</p>
+                  <p><strong>Task:</strong> Design, dimension, and prototype an autonomous boat capable of navigating while meeting strict structural, hydrodynamic, and payload constraints.</p>
+                  <p><strong>Actions:</strong></p>
+                  <ul>
+                    <li>Modeled the hull and mechanical mounts in 3D CAD (Fusion 360 / FreeCAD) while adapting to weight, buoyancy, and waterproofing constraints.</li>
+                    <li>Conducted a fluid mechanics and hydrodynamic drag/stability analysis to validate hull geometry.</li>
+                    <li>Developed embedded control code (Python / C) interfacing onboard sensors, propulsion motors, and the control computer.</li>
+                  </ul>
+                  <p><strong>Result & Lessons Learned:</strong> Delivered a functional autonomous prototype integrating CAD, fluid mechanics, and embedded programming, directly bridging mechanical design and instrumentation.</p>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — CAD Render or Prototype Photo]:</strong><br />
+                    Add your Fusion360 CAD model or prototype test photo at <code>/assets/projects/boat/cover.jpg</code>.
+                  </div>
+                `,
+              },
+              fr: {
+                title: "Conception d'un bateau autonome — Projet tutoré IUT Paul Sabatier",
+                summary:
+                  "Conception 3D, étude de mécanique des fluides et codage Python/C capteurs-moteurs (09/2024 – 03/2025).",
+                body: `
+                  <p><strong>Situation :</strong> Projet tutoré de 6 mois à l'IUT Paul Sabatier (Toulouse).</p>
+                  <ul>
+                    <li>Conception 3D (Fusion360 / FreeCAD) et étude de mécanique des fluides sous contraintes techniques.</li>
+                    <li>Programmation (Python / C) de l'interface entre capteurs, moteurs et ordinateur embarqué.</li>
+                  </ul>
+                `,
+              },
+              media: { cover: "/assets/projects/boat/cover.jpg" },
             },
           ],
         };
 
-        /* Textes français et anglais. */
+        /* Dictionnaire EN (par défaut) / FR */
         const i18n = {
-          fr: {
-            nav: {
-              home: "Accueil",
-              projects: "Projets",
-              mobility: "Mobilité",
-              civic: "Engagement",
-              sport: "Sports",
-            },
-            cv: {
-              label: "CV (FR)",
-              href: "/assets/CV_Victorien_Bouvet_FR.pdf",
-            },
-            home: {
-              chip: "ENSEEIHT · Filière 3EA",
-              intro: `
-                Étudiant de <strong>première année</strong> à l’<strong>ENSEEIHT</strong>
-                (3EA — Électronique, Énergie Électrique, Automatique), après une
-                <strong>CPGE ATS</strong> et un <strong>DUT Mesures Physiques</strong>.
-                Je m’intéresse au <strong>prototypage</strong>, à <strong>l’instrumentation</strong>,
-                aux <strong>systèmes embarqués</strong> et aux
-                <strong>processus de test &amp; validation de produits électroniques</strong>.
-              `,
-              pitchIntro: "Découvrez ma vidéo de présentation ci-dessous :",
-              videoFallback: "Votre navigateur ne prend pas en charge la vidéo.",
-            },
-            back: "← Retour",
-            ctaMore: "En savoir plus →",
-            menuOpen: "Ouvrir le menu",
-            menuClose: "Fermer le menu",
-            themeLabel: "Basculer le thème",
-            languageLabel: "Langue",
-            linkedInTitle: "Voir le profil LinkedIn",
-            navigationLabel: "Principale",
-          },
           en: {
             nav: {
-              home: "Welcome",
+              welcome: "Welcome",
               projects: "Projects",
+              career: "Career",
               mobility: "Mobility",
-              civic: "Civic",
-              sport: "Sports",
+              passions: "Passions",
+              civic: "Civic Engagement",
             },
             cv: {
               label: "Resume (EN)",
-              href: "/assets/CV_Victorien_Bouvet_EN.pdf",
+              href: "/assets/CV_Florentin_Joubert_EN.pdf",
             },
             home: {
-              chip: "ENSEEIHT · 3EA",
+              chip: "INP-ENSEEIHT · MF2E Track · Apprentice @ CEA",
+              subtitle:
+                "Mechanical & Energetics Engineering Apprentice — Structural Mechanics, Materials Testing & CAD",
               intro: `
-                First-year student at <strong>ENSEEIHT</strong>
-                (3EA — Electronics, Electrical Energy &amp; Automation), after a
-                <strong>CPGE ATS</strong> and a <strong>DUT in Physical Measurements</strong>.
-                I am interested in <strong>prototyping</strong>, <strong>instrumentation</strong>,
-                <strong>embedded systems</strong>, and
-                <strong>electronic product test &amp; validation processes</strong>.
+                First-year engineering apprentice at <strong>INP-ENSEEIHT</strong> (Toulouse) in the
+                <strong>MF2E</strong> track (Fluid Mechanics, Energetics & Environment), working in
+                <strong>Energy Management at CEA</strong>. With a strong foundation in
+                <strong>strength of materials, static mechanical testing, instrumentation, and 3D CAD</strong>,
+                my objective is to contribute to the <strong>mechanical design of turbomachinery for space propulsion and aerospace systems</strong>.
               `,
-              pitchIntro: "Watch my pitch below:",
-              videoFallback: "Your browser doesn’t support video.",
+              pitchIntro:
+                "Watch my 3-minute English elevator pitch (Now – Past – Future, Mobility & UVP):",
+              videoFallback: "Your browser does not support HTML5 video.",
             },
-            back: "← Back",
-            ctaMore: "Learn more →",
+            back: "← Back to Projects",
+            ctaMore: "Read STAR case study →",
             menuOpen: "Open menu",
             menuClose: "Close menu",
             themeLabel: "Toggle theme",
             languageLabel: "Language",
             linkedInTitle: "View LinkedIn profile",
             navigationLabel: "Main navigation",
+          },
+          fr: {
+            nav: {
+              welcome: "Accueil",
+              projects: "Projets",
+              career: "Carrière",
+              mobility: "Mobilité",
+              passions: "Passions",
+              civic: "Engagement",
+            },
+            cv: {
+              label: "CV (FR)",
+              href: "/assets/CV_Florentin_Joubert_FR.pdf",
+            },
+            home: {
+              chip: "INP-ENSEEIHT · Filière MF2E · Alternant @ CEA",
+              subtitle:
+                "Élève-ingénieur en alternance — Mécanique des structures, essais matériaux & CAO",
+              intro: `
+                Élève-ingénieur en première année à l’<strong>INP-ENSEEIHT</strong> (spécialité
+                <strong>MF2E</strong> — Mécanique des Fluides, Énergétique & Environnement), en alternance
+                en <strong>Energy Management au CEA</strong>. Doté d’une base solide en
+                <strong>résistance des matériaux, essais mécaniques statiques, instrumentation et CAO 3D</strong>,
+                je souhaite mettre mes compétences au service de la <strong>conception mécanique de turbomachines pour la propulsion spatiale</strong>.
+              `,
+              pitchIntro:
+                "Découvrez mon Elevator Pitch en anglais (3 min — Présent, Passé, Futur, Mobilité & UVP) :",
+              videoFallback: "Votre navigateur ne prend pas en charge la vidéo.",
+            },
+            back: "← Retour aux projets",
+            ctaMore: "Voir l’étude de cas STAR →",
+            menuOpen: "Ouvrir le menu",
+            menuClose: "Fermer le menu",
+            themeLabel: "Basculer le thème",
+            languageLabel: "Langue",
+            linkedInTitle: "Voir le profil LinkedIn",
+            navigationLabel: "Navigation principale",
           },
         };
 
@@ -1041,7 +1018,7 @@
         const themeBtn = $("#themeBtn");
         const burger = $("#burger");
         const menu = $("#menu");
-        const sectionIds = ["mobility", "civic", "sports"];
+        const sectionIds = ["mobility", "passions", "civic"];
 
         let spyObserver = null;
         let timelineObserver = null;
@@ -1049,7 +1026,6 @@
 
         $("#year").textContent = new Date().getFullYear();
 
-        // Le site reste utilisable si le navigateur bloque le stockage local.
         function readPreference(key) {
           try {
             return localStorage.getItem(key);
@@ -1062,18 +1038,12 @@
           try {
             localStorage.setItem(key, value);
           } catch {
-            // La préférence reste appliquée à la page courante.
+            // Ignore storage restrictions
           }
         }
 
-        let currentLang = readPreference("lang");
-        if (currentLang !== "fr" && currentLang !== "en") {
-          currentLang = (navigator.language || "fr")
-            .toLowerCase()
-            .startsWith("fr")
-            ? "fr"
-            : "en";
-        }
+        // Anglais strictement par défaut conformément aux consignes d'évaluation CAM
+        let currentLang = readPreference("lang") === "fr" ? "fr" : "en";
 
         root.dataset.theme =
           readPreference("theme") === "dark" ? "dark" : "light";
@@ -1089,7 +1059,7 @@
           const offset = ($("header.nav")?.offsetHeight || 0) + 6;
           const top = section.getBoundingClientRect().top + window.scrollY - offset;
           const reducedMotion = window.matchMedia(
-            "(prefers-reduced-motion: reduce)",
+            "(prefers-reduced-motion: reduce)"
           ).matches;
 
           window.scrollTo({
@@ -1104,16 +1074,16 @@
           burger.setAttribute("aria-expanded", String(open));
           burger.setAttribute(
             "aria-label",
-            open ? i18n[currentLang].menuClose : i18n[currentLang].menuOpen,
+            open ? i18n[currentLang].menuClose : i18n[currentLang].menuOpen
           );
         }
 
-        // Mise à jour commune à toutes les pages, y compris les projets.
         function updateInterface(lang) {
           const t = i18n[lang];
 
           Object.entries(t.nav).forEach(([key, label]) => {
-            $("#nav-" + key).textContent = label;
+            const el = $("#nav-" + key);
+            if (el) el.textContent = label;
           });
 
           root.lang = lang;
@@ -1131,32 +1101,72 @@
           });
         }
 
-        /* Génération des blocs HTML. */
+        /* Frise antichronologique académique et professionnelle */
         function renderTimelineHTML(lang) {
           const items =
-            lang === "fr"
+            lang === "en"
               ? [
-                  { title: "ENSEEIHT — 3EA", subtitle: "2025–2028 · Première année (actuel)" },
-                  { title: "CPGE ATS · Rennes", subtitle: "2024–2025" },
                   {
-                    title: "DUT Mesures Physiques · IUT d’Orsay",
-                    subtitle: "2022–2024 · Techniques d’instrumentation",
+                    title: "INP-ENSEEIHT — Engineering Degree in MF2E (Apprenticeship)",
+                    subtitle:
+                      "2026–2029 · Fluid Mechanics, Energetics & Environment — Toulouse, France",
                   },
                   {
-                    title: "Lycée Saint Louis Saint Clément",
-                    subtitle: "2019–2022 · Bac Général (Maths & Physique-Chimie), mention",
+                    title: "CEA — Apprentice Engineer in Energy Management",
+                    subtitle:
+                      "09/2026 – Present · French Alternative Energies and Atomic Energy Commission",
+                  },
+                  {
+                    title: "Elements Materials Technology — Static Materials Testing Technician",
+                    subtitle:
+                      "01/2026 – 08/2026 · Static mechanical testing, test protocols & data analysis — Colomiers",
+                  },
+                  {
+                    title: "CEA Gramat — R&D Metrology & Assembly Technician Intern",
+                    subtitle:
+                      "05/2025 – 08/2025 · Multi-sensor instrumentation & experimental protocol optimization — Gramat",
+                  },
+                  {
+                    title: "IUT Paul Sabatier — DUT in Physical Measurements (MCPC)",
+                    subtitle:
+                      "2023–2025 · Materials & Physico-Chemical Controls track — Toulouse",
+                  },
+                  {
+                    title: "Lycée Bossuet — French General Baccalauréat",
+                    subtitle:
+                      "2023 · Mathematics, Physics-Chemistry, Biology + Advanced Mathematics — Brive-la-Gaillarde",
                   },
                 ]
               : [
-                  { title: "ENSEEIHT — 3EA", subtitle: "2025–2028 · Year 1 (current)" },
-                  { title: "CPGE ATS · Rennes", subtitle: "2024–2025" },
                   {
-                    title: "DUT Physical Measurements · IUT d’Orsay",
-                    subtitle: "2022–2024 · Instrumentation track",
+                    title: "INP-ENSEEIHT — Diplôme d’ingénieur spécialité MF2E (Alternance)",
+                    subtitle:
+                      "2026–2029 · Mécanique des Fluides, Énergétique & Environnement — Toulouse",
                   },
                   {
-                    title: "Saint Louis Saint Clément High School",
-                    subtitle: "2019–2022 · French Baccalauréat (Honors)",
+                    title: "CEA — Ingénieur alternant en Energy Management",
+                    subtitle:
+                      "09/2026 – Aujourd’hui · Commissariat à l’énergie atomique et aux énergies alternatives",
+                  },
+                  {
+                    title: "Elements Materials Technology — Technicien essai matériaux (essais statiques)",
+                    subtitle:
+                      "01/2026 – 08/2026 · Essais mécaniques statiques, protocoles & analyse de données — Colomiers",
+                  },
+                  {
+                    title: "CEA Gramat — Stagiaire technicien métrologie & assemblage",
+                    subtitle:
+                      "05/2025 – 08/2025 · Capteurs, prototypage et amélioration de protocoles — Gramat",
+                  },
+                  {
+                    title: "IUT Paul Sabatier — DUT Mesures Physiques (Parcours MCPC)",
+                    subtitle:
+                      "2023–2025 · Matériaux et Contrôles Physico-Chimiques — Toulouse",
+                  },
+                  {
+                    title: "Lycée Bossuet — Baccalauréat Général",
+                    subtitle:
+                      "2023 · Mathématiques, Physique-Chimie, SVT, option Maths expertes — Brive-la-Gaillarde",
                   },
                 ];
 
@@ -1167,7 +1177,7 @@
                   <strong>${item.title}</strong>
                   <div class="small">${item.subtitle}</div>
                 </div>
-              `,
+              `
             )
             .join("");
 
@@ -1175,7 +1185,7 @@
             <section class="section">
               <div class="card fade timeline" id="timeline">
                 <h2 class="h2">
-                  ${lang === "fr" ? "Parcours académique" : "Academic pathway"}
+                  ${lang === "en" ? "Academic & Professional Pathway" : "Parcours académique & professionnel"}
                 </h2>
                 <div class="tl">${entries}</div>
               </div>
@@ -1183,130 +1193,250 @@
           `;
         }
 
-        function projectsIntroHTML(lang) {
-          const title = lang === "fr" ? "Mes projets" : "My projects";
-          const lead =
-            lang === "fr"
-              ? "Sélection de projets et meilleures productions."
-              : "Selection of projects and key deliverables.";
-          const linkLabel =
-            lang === "fr" ? "Ouvrir la page dédiée" : "Open the dedicated page";
-
+        /* Aperçus rapides vers les onglets Projects et Career sur la page Welcome */
+        function quickLinksSectionHTML(lang) {
+          if (lang === "en") {
+            return `
+              <section class="section">
+                <div class="grid cols-2">
+                  <div class="card fade">
+                    <span class="chip">Portfolio Showcase</span>
+                    <h2 class="h2" style="margin-top:8px;">Engineering Projects (STAR)</h2>
+                    <p class="lead">
+                      Explore my company missions and academic projects in structural testing, multi-sensor metrology, energy management, and 3D CAD.
+                    </p>
+                    <a class="btn primary" href="#/projects">Open Projects Tab →</a>
+                  </div>
+                  <div class="card fade">
+                    <span class="chip">CAM L3 FISA · Core Tab</span>
+                    <h2 class="h2" style="margin-top:8px;">Career & Networking</h2>
+                    <p class="lead">
+                      Access my target job advertisement, tailored English & French resumes, cover letter, LinkedIn profile, and My Job Glasses® interviews.
+                    </p>
+                    <a class="btn primary" href="#/career">Open Career Tab →</a>
+                  </div>
+                </div>
+              </section>
+            `;
+          }
           return `
             <section class="section">
-              <div class="card fade">
-                <h2 class="h2">${title}</h2>
-                <p class="lead">
-                  ${lead} <a href="#/projects">${linkLabel}</a>.
-                </p>
-              </div>
-            </section>
-          `;
-        }
-
-        function mobilityHTML(lang) {
-          const title =
-            lang === "fr" ? "Mobilité internationale" : "International mobility";
-          const content =
-            lang === "fr"
-              ? `Objectifs : renforcer l’anglais technique, découvrir des écosystèmes R&amp;D,
-                 approfondir l’instrumentation. Je suis particulièrement intéressé par le
-                 <strong>Brésil</strong> pour son dynamisme industriel et sa culture scientifique.`
-              : `Goals: strengthen technical English, discover R&amp;D ecosystems, and deepen
-                 instrumentation. I am particularly interested in <strong>Brazil</strong>
-                 for its industrial dynamism and scientific culture.`;
-
-          return `
-            <section id="mobility" class="section">
-              <div class="card fade">
-                <h2 class="h2">${title}</h2>
-                <p>${content}</p>
-              </div>
-            </section>
-          `;
-        }
-
-        function civicHTML(lang) {
-          const title = lang === "fr" ? "Engagement" : "Civic engagement";
-          const intro =
-            lang === "fr"
-              ? `<strong>Scouts et Guides de France</strong> — depuis 2013.
-                 Valeurs : service, leadership, gestion du risque, esprit d’équipe.`
-              : `<strong>Scouts and Guides of France</strong> — since 2013.
-                 Values: service, leadership, risk management, teamwork.`;
-          const tripTitle =
-            lang === "fr"
-              ? "Voyage solidaire aux Philippines — été 2024"
-              : "Solidarity trip to the Philippines — Summer 2024";
-          const tripContent =
-            lang === "fr"
-              ? `En août 2024, notre équipe compagnon du groupe Saint-Martin de Savigny-sur-Orge
-                 est partie mener un projet solidaire aux Philippines en partenariat avec
-                 l’association KALOOB. Sur place, nous avons participé à la rénovation de deux
-                 chapelles et partagé la vie du village, accueillis par des familles locales.
-                 Une expérience humaine et culturelle inoubliable, ponctuée de nombreuses
-                 rencontres avec les Scouts des Philippines et les jeunes de la paroisse.
-                 Découvrez la vidéo de notre aventure :
-                 <a href="https://www.youtube.com/watch?v=LouDUqEGhpo"
-                    target="_blank" rel="noopener">voir la vidéo sur YouTube</a>.`
-              : `In August 2024, our companion team from Saint-Martin de Savigny-sur-Orge
-                 carried out a solidarity project in the Philippines in partnership with
-                 the KALOOB association. We helped renovate two chapels and lived with local
-                 host families, sharing unforgettable moments with the Scouts of the
-                 Philippines and the local community. Watch our video here:
-                 <a href="https://www.youtube.com/watch?v=LouDUqEGhpo"
-                    target="_blank" rel="noopener">watch on YouTube</a>.`;
-
-          return `
-            <section id="civic" class="section">
-              <div class="card fade">
-                <h2 class="h2">${title}</h2>
-                <p>${intro}</p>
-                <div class="card civic-trip">
-                  <h3 class="h2">${tripTitle}</h3>
-                  <p>${tripContent}</p>
+              <div class="grid cols-2">
+                <div class="card fade">
+                  <span class="chip">Réalisations</span>
+                  <h2 class="h2" style="margin-top:8px;">Projets d’ingénierie (STAR)</h2>
+                  <p class="lead">
+                    Découvrez mes expériences en entreprise et projets académiques : essais matériaux, métrologie, énergie et CAO 3D.
+                  </p>
+                  <a class="btn primary" href="#/projects">Ouvrir l’onglet Projets →</a>
+                </div>
+                <div class="card fade">
+                  <span class="chip">CAM L3 FISA · Onglet principal</span>
+                  <h2 class="h2" style="margin-top:8px;">Carrière & Réseau</h2>
+                  <p class="lead">
+                    Consultez mon offre d’emploi cible, mes CV EN/FR adaptés, ma lettre de motivation, mon LinkedIn et mes entretiens My Job Glasses®.
+                  </p>
+                  <a class="btn primary" href="#/career">Ouvrir l’onglet Carrière →</a>
                 </div>
               </div>
             </section>
           `;
         }
 
-        function sportsHTML(lang) {
-          const title =
-            lang === "fr" ? "Sports & autres activités" : "Sports & activities";
-          const content =
-            lang === "fr"
-              ? "Voile (FFV niv. 3), ski freeride, violon. Soft skills : leadership, collaboration, résilience."
-              : "Sailing (FFV L3), freeride skiing, violin. Soft skills: leadership, collaboration, resilience.";
-
+        /* Onglet 4 : Mobility (3 projets internationaux + faisabilité employeur CEA) */
+        function mobilityHTML(lang) {
+          if (lang === "en") {
+            return `
+              <section id="mobility" class="section">
+                <div class="card fade">
+                  <span class="chip">17-Week International Mobility · Semester 9</span>
+                  <h2 class="h2" style="margin-top:8px;">International Mobility Projects</h2>
+                  <p class="lead">
+                    As part of the INP-ENSEEIHT engineering curriculum, I am preparing a 17-week international mobility during Semester 9. Below are three structured mobility options aligned with my MF2E specialty and my apprenticeship at CEA:
+                  </p>
+                  <div class="grid cols-3" style="margin-top:14px;">
+                    <div class="subcard">
+                      <h3 class="h3">Option 1 — Aerospace & Propulsion Research</h3>
+                      <p class="small"><strong>Target Destination:</strong> [TO COMPLETE: e.g., Germany (DLR / TU Munich) or Canada (Polytechnique Montréal)]</p>
+                      <p><strong>Motivation:</strong> Deepen expertise in turbomachinery aerodynamics, structural mechanics, and high-temperature materials in an international aerospace R&D environment.</p>
+                      <p><strong>Fit with Employer (CEA):</strong> Strengthens transferable analytical and experimental methods in fluid-thermal systems applicable to CEA energy installations.</p>
+                    </div>
+                    <div class="subcard">
+                      <h3 class="h3">Option 2 — Energy Systems & Thermal Engineering</h3>
+                      <p class="small"><strong>Target Destination:</strong> [TO COMPLETE: e.g., Switzerland (ETH Zürich / EPFL) or Scandinavia (DTU / KTH)]</p>
+                      <p><strong>Motivation:</strong> Study advanced energy conversion, decarbonized thermal systems, and numerical simulation tools while practicing daily technical English.</p>
+                      <p><strong>Fit with Employer (CEA):</strong> Directly aligns with my Energy Management apprenticeship missions at CEA and supports international scientific benchmarks.</p>
+                    </div>
+                    <div class="subcard">
+                      <h3 class="h3">Option 3 — Mechanical Testing & Instrumentation Lab</h3>
+                      <p class="small"><strong>Target Destination:</strong> [TO COMPLETE: e.g., United Kingdom (Cranfield / Imperial) or Netherlands (TU Delft)]</p>
+                      <p><strong>Motivation:</strong> Combine experimental structural characterization and instrumentation techniques within a leading European engineering department.</p>
+                      <p><strong>Fit with Employer (CEA):</strong> Builds on my prior CEA Gramat metrology background and reinforces experimental validation skills for my host team.</p>
+                    </div>
+                  </div>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — Personalize Your 3 Mobility Projects]:</strong><br />
+                    Confirm your exact 3 preferred destinations/universities/labs, the S9 period, and the feasibility discussed with your CEA apprenticeship tutor.
+                  </div>
+                </div>
+              </section>
+            `;
+          }
           return `
-            <section id="sports" class="section">
+            <section id="mobility" class="section">
               <div class="card fade">
-                <h2 class="h2">${title}</h2>
-                <p>${content}</p>
+                <span class="chip">Mobilité internationale de 17 semaines · Semestre 9</span>
+                <h2 class="h2" style="margin-top:8px;">Projets de mobilité internationale</h2>
+                <p class="lead">
+                  Trois pistes de mobilité internationale (17 semaines en S9) construites en cohérence avec la spécialité MF2E et mon alternance au CEA :
+                </p>
+                <div class="grid cols-3" style="margin-top:14px;">
+                  <div class="subcard">
+                    <h3 class="h3">Projet 1 — Aérospatiale & Propulsion</h3>
+                    <p class="small"><strong>Destination :</strong> [À COMPLÉTER : ex. Allemagne (DLR / TU Munich) ou Canada]</p>
+                    <p><strong>Motivations :</strong> Approfondir la conception mécanique de turbomachines et la mécanique des fluides/structures en environnement international.</p>
+                    <p><strong>Cohérence employeur (CEA) :</strong> Transfert de compétences en modélisation et essais expérimentaux.</p>
+                  </div>
+                  <div class="subcard">
+                    <h3 class="h3">Projet 2 — Systèmes énergétiques & Thermique</h3>
+                    <p class="small"><strong>Destination :</strong> [À COMPLÉTER : ex. Suisse (EPFL/ETH) ou Europe du Nord]</p>
+                    <p><strong>Motivations :</strong> Perfectionner l’anglais technique et étudier l’optimisation énergétique et thermique.</p>
+                    <p><strong>Cohérence employeur (CEA) :</strong> Lien direct avec mes missions d’alternance en Energy Management au CEA.</p>
+                  </div>
+                  <div class="subcard">
+                    <h3 class="h3">Projet 3 — Essais mécaniques & Instrumentation</h3>
+                    <p class="small"><strong>Destination :</strong> [À COMPLÉTER : ex. Royaume-Uni (Cranfield) ou Pays-Bas (TU Delft)]</p>
+                    <p><strong>Motivations :</strong> Développer des méthodes de caractérisation mécanique et d’instrumentation avancée.</p>
+                    <p><strong>Cohérence employeur (CEA) :</strong> Faisabilité validée avec le tuteur CEA autour d’un projet technique ciblé.</p>
+                  </div>
+                </div>
               </div>
             </section>
           `;
         }
 
-        function renderHomeHTML(lang) {
+        /* Onglet 5 : Passions */
+        function passionsHTML(lang) {
+          if (lang === "en") {
+            return `
+              <section id="passions" class="section">
+                <div class="card fade">
+                  <span class="chip">Sports, Technology & Personal Interests</span>
+                  <h2 class="h2" style="margin-top:8px;">Passions</h2>
+                  <div class="grid cols-2" style="margin-top:12px;">
+                    <div class="subcard">
+                      <h3 class="h3">🚀 Cutting-Edge Aerospace & Motorsport Engineering</h3>
+                      <p>
+                        Passionate about aerospace technologies and space propulsion systems—enriched through technical visits to <strong>Airbus</strong> and <strong>CNRS</strong> laboratories. I also closely follow <strong>motorsport engineering</strong> for its rapid technological adaptability, aerodynamic efficiency, and high-performance mechanical constraints.
+                      </p>
+                    </div>
+                    <div class="subcard">
+                      <h3 class="h3">🧗 Outdoor & Competitive Sports: Tennis, Climbing & Trekking</h3>
+                      <p>
+                        Regular practice of <strong>tennis</strong>, <strong>climbing</strong>, and <strong>trekking</strong>. These disciplines cultivate competitiveness, perseverance, risk assessment, and a continuous drive to explore new environments and push technical and personal limits.
+                      </p>
+                    </div>
+                  </div>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — Personal Photos]:</strong><br />
+                    Add 1 or 2 personal photos (climbing, trekking, tennis, or Airbus/CNRS visit) in <code>/assets/passions/</code> to make this section even more personal and authentic.
+                  </div>
+                </div>
+              </section>
+            `;
+          }
+          return `
+            <section id="passions" class="section">
+              <div class="card fade">
+                <span class="chip">Sports, Technologie & Centres d’intérêt</span>
+                <h2 class="h2" style="margin-top:8px;">Passions</h2>
+                <div class="grid cols-2" style="margin-top:12px;">
+                  <div class="subcard">
+                    <h3 class="h3">🚀 Technologie de pointe : Aérospatiale & Sport automobile</h3>
+                    <p>
+                      Intérêt marqué pour l’aérospatiale et la propulsion spatiale (visites d’<strong>Airbus</strong> et du <strong>CNRS</strong>), ainsi que pour le <strong>sport automobile</strong> et l’adaptabilité des technologies mécaniques mises en œuvre.
+                    </p>
+                  </div>
+                  <div class="subcard">
+                    <h3 class="h3">🧗 Sports : Tennis, Escalade & Trekking</h3>
+                    <p>
+                      La pratique du <strong>tennis</strong>, de l’<strong>escalade</strong> et du <strong>trekking</strong> développe ma compétitivité, ma persévérance, ma gestion de l’effort et mon envie de découvrir le monde qui m’entoure.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        /* Onglet 6 : Civic Engagement (40h RSE S9) */
+        function civicHTML(lang) {
+          if (lang === "en") {
+            return `
+              <section id="civic" class="section">
+                <div class="card fade">
+                  <span class="chip">Corporate Social Responsibility · 40h Validation</span>
+                  <h2 class="h2" style="margin-top:8px;">Civic Engagement</h2>
+                  <p>
+                    As part of the INP-ENSEEIHT engineering diploma requirements (40 hours of civic engagement / CSR validation), I am committed to applying teamwork, scientific outreach, and environmental responsibility to community-oriented initiatives.
+                  </p>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — Your 40h Civic / CSR Engagement]:</strong><br />
+                    Describe your completed or planned civic engagement project (e.g., student association, science tutoring/mentoring, environmental or solidarity initiative, dates, role, and hours completed/planned).
+                  </div>
+                </div>
+              </section>
+            `;
+          }
+          return `
+            <section id="civic" class="section">
+              <div class="card fade">
+                <span class="chip">Responsabilité Sociétale (RSE) · Validation 40h</span>
+                <h2 class="h2" style="margin-top:8px;">Engagement citoyen</h2>
+                <p>
+                  Dans le cadre de la validation des 40 heures d’engagement citoyen / RSE à l’INP-ENSEEIHT, je m’investis dans des actions solidaires, environnementales ou de transmission scientifique.
+                </p>
+                <div class="todo-marker">
+                  <strong>[À COMPLÉTER — Détails de ton engagement citoyen (40h)] :</strong><br />
+                  Renseigne l’association ou l’action menée/prévue, la période, ton rôle et le nombre d’heures.
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        /* Onglet 1 : Welcome */
+        function renderWelcomeHTML(lang) {
           const t = i18n[lang];
 
           return `
-            <section id="home" class="section hero">
+            <section id="welcome" class="section hero">
               <div class="grid cols-2">
                 <div class="card fade">
-                  <span class="chip">${t.home.chip}</span>
-                  <h1>Victorien Bouvet</h1>
+                  <div class="profile-header">
+                    <img
+                      class="avatar"
+                      src="/assets/profile.jpg"
+                      alt="Florentin Joubert"
+                      onerror="this.style.display='none'"
+                    />
+                    <div>
+                      <span class="chip">${t.home.chip}</span>
+                      <h1>Florentin Joubert</h1>
+                    </div>
+                  </div>
+                  <p class="small" style="font-weight:600; color:var(--text); margin-bottom:8px;">
+                    ${t.home.subtitle}
+                  </p>
                   <p class="lead">${t.home.intro}</p>
-                  <div class="grid cols-3 hero-actions">
-                    <a class="btn${lang === "fr" ? " primary" : ""}"
-                       href="/assets/CV_Victorien_Bouvet_FR.pdf" download>
-                      📄 CV (FR)
-                    </a>
+                  <div class="hero-actions">
                     <a class="btn${lang === "en" ? " primary" : ""}"
-                       href="/assets/CV_Victorien_Bouvet_EN.pdf" download>
+                       href="/assets/CV_Florentin_Joubert_EN.pdf" download>
                       📄 Resume (EN)
+                    </a>
+                    <a class="btn${lang === "fr" ? " primary" : ""}"
+                       href="/assets/CV_Florentin_Joubert_FR.pdf" download>
+                      📄 CV (FR)
                     </a>
                     <a class="btn linkedin linkedin-link" href="${linkedInURL}"
                        target="_blank" rel="noopener">
@@ -1314,32 +1444,45 @@
                       LinkedIn
                     </a>
                   </div>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — Profile Photo & UVP Check]:</strong><br />
+                    Upload your professional portrait at <code>/assets/profile.jpg</code> and ensure your one-sentence Unique Value Proposition matches your target job ad.
+                  </div>
                 </div>
+
                 <div class="card fade">
-                  <h2 class="h2">Elevator pitch</h2>
+                  <h2 class="h2">Elevator Pitch (3 min)</h2>
                   <p class="small">${t.home.pitchIntro}</p>
                   <video class="pitch-video" controls preload="metadata"
                          poster="/assets/elevator-poster.jpg">
                     <source src="/assets/elevator.mp4" type="video/mp4" />
                     ${t.home.videoFallback}
                   </video>
+                  <div class="todo-marker">
+                    <strong>[TO COMPLETE — 3-Minute English Pitch Video]:</strong><br />
+                    Upload your video (3 min ± 30s, spoken naturally without reading) to <code>/assets/elevator.mp4</code> covering: Now (N7 + CEA), Brief Past, Future Goals, 3 Mobility Projects, 2 My Job Glasses Interviews & UVP.
+                  </div>
                 </div>
               </div>
             </section>
             ${renderTimelineHTML(lang)}
-            ${projectsIntroHTML(lang)}
+            ${quickLinksSectionHTML(lang)}
             ${mobilityHTML(lang)}
+            ${passionsHTML(lang)}
             ${civicHTML(lang)}
-            ${sportsHTML(lang)}
           `;
         }
 
+        /* Onglet 2 : Projects */
         function renderProjectsListHTML(lang) {
           const t = i18n[lang];
           const items = data.projects
             .map((project) => {
               const content = project[lang];
               const href = "#/project/" + project.slug;
+              const tagsHTML = (project.tags || [])
+                .map((tag) => `<span class="tag">${tag}</span>`)
+                .join("");
 
               return `
                 <article class="card project fade">
@@ -1349,6 +1492,7 @@
                            alt="${content.title}" loading="lazy" decoding="async" />
                     </a>
                     <div>
+                      <div style="margin-bottom:6px;">${tagsHTML}</div>
                       <h2 class="project-title">${content.title}</h2>
                       <p class="lead project-summary">${content.summary}</p>
                       <p><a class="btn" href="${href}">${t.ctaMore}</a></p>
@@ -1361,12 +1505,13 @@
 
           return `
             <section class="section">
-              <div class="card">
-                <h1 class="h2">${t.nav.projects}</h1>
-                <p class="small">
-                  ${lang === "fr"
-                    ? "Page dédiée aux projets et meilleures productions."
-                    : "Dedicated page for projects & deliverables."}
+              <div class="card fade">
+                <span class="chip">STAR Method · Situation – Task – Action – Result</span>
+                <h1 class="h2" style="margin-top:8px;">${t.nav.projects}</h1>
+                <p class="lead">
+                  ${lang === "en"
+                    ? "Engineering projects and industrial experiences in mechanical testing, multi-sensor instrumentation, energy management, and 3D CAD."
+                    : "Projets d’ingénierie et expériences industrielles en essais mécaniques, instrumentation, énergie et CAO 3D."}
                 </p>
               </div>
             </section>
@@ -1381,7 +1526,7 @@
           return `
             <section class="section">
               <a href="#/projects" class="btn back-link">${t.back}</a>
-              <div class="card">
+              <div class="card fade">
                 <div class="grid cols-2 project-detail-layout">
                   <figure class="detail-media media-frame">
                     <img src="${project.media.cover || placeholderImage}"
@@ -1397,19 +1542,190 @@
           `;
         }
 
-        /* Navigation active et observateurs d'apparition. */
+        /* Onglet 3 : Career (Les 3 blocs obligatoires CAM L3 FISA) */
+        function renderCareerHTML(lang) {
+          if (lang === "en") {
+            return `
+              <section class="section">
+                <div class="card fade">
+                  <span class="chip">CAM L3 FISA · Core Evaluated Tab</span>
+                  <h1 class="h2" style="margin-top:8px;">Career & Professional Branding</h1>
+                  <p class="lead">
+                    This section brings together my target job application package (job advertisement, tailored resumes and cover letters in English and French), my up-to-date LinkedIn profile, and insights from my two My Job Glasses® professional interviews.
+                  </p>
+                </div>
+              </section>
+
+              <!-- Item 1: Target Job Ad + Tailored CV + Cover Letter -->
+              <section class="section">
+                <div class="card fade">
+                  <h2 class="h2">1. Target Job Advertisement, Tailored CV & Cover Letter</h2>
+                  <div class="grid cols-2" style="margin-top:12px;">
+                    <div class="subcard">
+                      <h3 class="h3">Target Real Job Advertisement</h3>
+                      <p>
+                        <strong>Target Field:</strong> Mechanical Design / Turbomachinery / Space Propulsion & Aerospace Systems
+                      </p>
+                      <p class="small">
+                        Reference URL: <a href="${targetJobURL}" target="_blank" rel="noopener">LinkedIn Job Posting #4445945120 ↗</a>
+                      </p>
+                      <div class="todo-marker">
+                        <strong>[TO COMPLETE — Job Ad Details & Screenshot]:</strong><br />
+                        Paste the Job Title, Company Name, Location, Key Responsibilities, and Required Skills from LinkedIn Job #4445945120 (and optionally add a screenshot <code>/assets/career/job-ad.png</code> so the link remains verifiable even if the ad closes).
+                      </div>
+                    </div>
+
+                    <div class="subcard">
+                      <h3 class="h3">Tailored Resumes & Cover Letters (EN & FR)</h3>
+                      <p>
+                        All application documents are aligned with my Unique Value Proposition and tailored to the target role:
+                      </p>
+                      <div class="hero-actions">
+                        <a class="btn primary" href="/assets/CV_Florentin_Joubert_EN.pdf" download>
+                          📄 Tailored Resume (EN)
+                        </a>
+                        <a class="btn" href="/assets/CV_Florentin_Joubert_FR.pdf" download>
+                          📄 CV Adapté (FR)
+                        </a>
+                        <a class="btn" href="/assets/Cover_Letter_Florentin_Joubert_EN.pdf" download>
+                          ✉️ Cover Letter (EN)
+                        </a>
+                        <a class="btn" href="/assets/Lettre_Motivation_Florentin_Joubert_FR.pdf" download>
+                          ✉️ Lettre de Motivation (FR)
+                        </a>
+                      </div>
+                      <div class="todo-marker">
+                        <strong>[TO COMPLETE — Cover Letter]:</strong><br />
+                        Once you paste the job ad requirements, we will generate your point-by-point tailored Cover Letter (EN & FR) and upload the PDFs to <code>/assets/</code>.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Item 2: LinkedIn Profile -->
+              <section class="section">
+                <div class="card fade">
+                  <h2 class="h2">2. LinkedIn Profile (Up to Date)</h2>
+                  <div class="grid cols-2" style="align-items:center; margin-top:10px;">
+                    <div>
+                      <p>
+                        My LinkedIn profile reflects my current position as an <strong>Apprentice Engineer in Energy Management at CEA</strong> while studying in the <strong>MF2E track at INP-ENSEEIHT</strong>, ensuring full consistency across my CV, cover letter, and e-portfolio.
+                      </p>
+                      <a class="btn linkedin linkedin-link" href="${linkedInURL}" target="_blank" rel="noopener">
+                        ${linkedInIcon}
+                        Open LinkedIn Profile (florentin-joubert)
+                      </a>
+                    </div>
+                    <div class="subcard">
+                      <p class="small" style="margin:0;">
+                        <strong>Profile Alignment Checklist:</strong><br />
+                        ✔ Current position listed: Apprentice Engineer @ CEA<br />
+                        ✔ Education listed: INP-ENSEEIHT (MF2E)<br />
+                        ✔ Headline & About section aligned with target career goals
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- Item 3: Two My Job Glasses Interviews -->
+              <section class="section">
+                <div class="card fade">
+                  <h2 class="h2">3. My Job Glasses® Networking Interviews</h2>
+                  <p class="small">
+                    Two informational interviews conducted with industry professionals outside my family, apprenticeship tutor, and immediate team:
+                  </p>
+                  <div class="grid cols-2" style="margin-top:12px;">
+                    <div class="subcard">
+                      <h3 class="h3">Interview #1 — [Professional Name & Role]</h3>
+                      <ul>
+                        <li><strong>Who I met:</strong> [TO COMPLETE: Full name, job title, company, and engineering background]</li>
+                        <li><strong>Why I contacted them:</strong> [TO COMPLETE: Connection to space propulsion / mechanical design / energy sector]</li>
+                        <li><strong>What I learnt:</strong> [TO COMPLETE: Key takeaways on daily engineering challenges, required skills, and how it shaped my career path]</li>
+                      </ul>
+                    </div>
+
+                    <div class="subcard">
+                      <h3 class="h3">Interview #2 — [Professional Name & Role]</h3>
+                      <ul>
+                        <li><strong>Who I met:</strong> [TO COMPLETE: Full name, job title, company, and engineering background]</li>
+                        <li><strong>Why I contacted them:</strong> [TO COMPLETE: Why this professional’s career path was relevant to your goals]</li>
+                        <li><strong>What I learnt:</strong> [TO COMPLETE: Key insights gained and concrete advice applied to your job search/apprenticeship]</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            `;
+          }
+
+          return `
+            <section class="section">
+              <div class="card fade">
+                <span class="chip">CAM L3 FISA · Onglet principal</span>
+                <h1 class="h2" style="margin-top:8px;">Carrière & Réseau professionnel</h1>
+                <p class="lead">
+                  Retrouvez ici l’offre d’emploi ciblée, mes CV et lettres de motivation adaptés (EN/FR), mon profil LinkedIn à jour et la synthèse de mes deux entretiens My Job Glasses®.
+                </p>
+              </div>
+            </section>
+            <section class="section">
+              <div class="card fade">
+                <h2 class="h2">1. Offre d’emploi cible, CV & Lettre de motivation</h2>
+                <p>Offre LinkedIn ciblée : <a href="${targetJobURL}" target="_blank" rel="noopener">Voir l’offre #4445945120 ↗</a></p>
+                <div class="hero-actions">
+                  <a class="btn primary" href="/assets/CV_Florentin_Joubert_EN.pdf" download>📄 Resume (EN)</a>
+                  <a class="btn" href="/assets/CV_Florentin_Joubert_FR.pdf" download>📄 CV (FR)</a>
+                  <a class="btn" href="/assets/Cover_Letter_Florentin_Joubert_EN.pdf" download>✉️ Cover Letter (EN)</a>
+                </div>
+                <div class="todo-marker">
+                  <strong>[À COMPLÉTER] :</strong> Colle l’intitulé, l’entreprise et les missions de l’offre LinkedIn #4445945120, puis ajoute ta lettre de motivation adaptée.
+                </div>
+              </div>
+            </section>
+            <section class="section">
+              <div class="card fade">
+                <h2 class="h2">2. Profil LinkedIn à jour</h2>
+                <p>Profil professionnel à jour mentionnant mon alternance actuelle au CEA et ma formation à l’INP-ENSEEIHT.</p>
+                <a class="btn linkedin linkedin-link" href="${linkedInURL}" target="_blank" rel="noopener">
+                  ${linkedInIcon} Voir mon profil LinkedIn
+                </a>
+              </div>
+            </section>
+            <section class="section">
+              <div class="card fade">
+                <h2 class="h2">3. Deux entretiens My Job Glasses®</h2>
+                <div class="grid cols-2" style="margin-top:12px;">
+                  <div class="subcard">
+                    <h3 class="h3">Entretien n°1</h3>
+                    <p><strong>Qui :</strong> [À COMPLÉTER]<br /><strong>Pourquoi :</strong> [À COMPLÉTER]<br /><strong>Ce que j’ai appris :</strong> [À COMPLÉTER]</p>
+                  </div>
+                  <div class="subcard">
+                    <h3 class="h3">Entretien n°2</h3>
+                    <p><strong>Qui :</strong> [À COMPLÉTER]<br /><strong>Pourquoi :</strong> [À COMPLÉTER]<br /><strong>Ce que j’ai appris :</strong> [À COMPLÉTER]</p>
+                  </div>
+                </div>
+              </div>
+            </section>
+          `;
+        }
+
+        /* Gestion de l'état actif du menu */
         function setActive(hash) {
           const section = (hash || "").replace(/^#/, "");
-          let activeId = "nav-home";
+          let activeId = "nav-welcome";
 
           if (section.startsWith("/projects") || section.startsWith("/project/")) {
             activeId = "nav-projects";
+          } else if (section.startsWith("/career") || section === "career") {
+            activeId = "nav-career";
           } else if (section === "mobility") {
             activeId = "nav-mobility";
+          } else if (section === "passions") {
+            activeId = "nav-passions";
           } else if (section === "civic") {
             activeId = "nav-civic";
-          } else if (section === "sports") {
-            activeId = "nav-sport";
           }
 
           $$("#menu a").forEach((link) => {
@@ -1452,7 +1768,7 @@
                 timelineObserver = null;
               }
             },
-            { threshold: 0.15 },
+            { threshold: 0.15 }
           );
           timelineObserver.observe(timeline);
         }
@@ -1460,7 +1776,7 @@
         function enableScrollSpy() {
           if (!("IntersectionObserver" in window)) return;
 
-          const sections = ["home", ...sectionIds]
+          const sections = ["welcome", ...sectionIds]
             .map((id) => document.getElementById(id))
             .filter(Boolean);
           const headerHeight = $("header.nav")?.offsetHeight || 0;
@@ -1469,7 +1785,9 @@
             (entries) => {
               const visible = entries
                 .filter((entry) => entry.isIntersecting)
-                .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+                .sort(
+                  (a, b) => a.boundingClientRect.top - b.boundingClientRect.top
+                );
 
               if (visible.length > 0) {
                 setActive(visible[0].target.id);
@@ -1478,18 +1796,19 @@
             {
               threshold: 0,
               rootMargin: `-${headerHeight}px 0px -45% 0px`,
-            },
+            }
           );
           sections.forEach((section) => spyObserver.observe(section));
         }
 
-        /* Rendu et routage. */
+        /* Routage */
         function route() {
           const hash = location.hash.slice(1);
           const lang = currentLang;
           const isProjectDetail = hash.startsWith("/project/");
           const isProjectsList = hash === "/projects";
-          const isHome = !isProjectDetail && !isProjectsList;
+          const isCareer = hash === "/career" || hash === "career";
+          const isWelcome = !isProjectDetail && !isProjectsList && !isCareer;
 
           clearObservers();
           setMenuOpen(false);
@@ -1504,8 +1823,10 @@
             app.innerHTML = renderProjectDetailHTML(project, lang);
           } else if (isProjectsList) {
             app.innerHTML = renderProjectsListHTML(lang);
+          } else if (isCareer) {
+            app.innerHTML = renderCareerHTML(lang);
           } else {
-            app.innerHTML = renderHomeHTML(lang);
+            app.innerHTML = renderWelcomeHTML(lang);
           }
 
           updateInterface(lang);
@@ -1515,12 +1836,12 @@
             renderFrame = null;
             $$(".fade", app).forEach((element) => element.classList.add("show"));
 
-            if (isHome) {
+            if (isWelcome) {
               enableTimeline();
               enableScrollSpy();
             }
 
-            if (isHome && sectionIds.includes(hash)) {
+            if (isWelcome && sectionIds.includes(hash)) {
               scrollToSection(hash);
             } else {
               scrollTop();
@@ -1528,7 +1849,7 @@
           });
         }
 
-        /* Événements de l'interface. */
+        /* Événements UI */
         themeBtn.addEventListener("click", () => {
           const theme = root.dataset.theme === "light" ? "dark" : "light";
           root.dataset.theme = theme;
@@ -1551,25 +1872,25 @@
         });
 
         langSel.addEventListener("change", (event) => {
-          currentLang = event.target.value === "en" ? "en" : "fr";
+          currentLang = event.target.value === "fr" ? "fr" : "en";
           savePreference("lang", currentLang);
           route();
         });
 
-        function goHome(event) {
+        function goWelcome(event) {
           event.preventDefault();
           setMenuOpen(false);
 
-          if (location.hash === "#home") {
+          if (location.hash === "#welcome" || location.hash === "") {
             scrollTop();
-            setActive("home");
+            setActive("welcome");
           } else {
-            location.hash = "#home";
+            location.hash = "#welcome";
           }
         }
 
-        $("#brand-home").addEventListener("click", goHome);
-        $("#nav-home").addEventListener("click", goHome);
+        $("#brand-home").addEventListener("click", goWelcome);
+        $("#nav-welcome").addEventListener("click", goWelcome);
 
         function bindSectionClick(selector, targetId) {
           $(selector).addEventListener("click", (event) => {
@@ -1586,11 +1907,18 @@
         }
 
         bindSectionClick("#nav-mobility", "mobility");
+        bindSectionClick("#nav-passions", "passions");
         bindSectionClick("#nav-civic", "civic");
-        bindSectionClick("#nav-sport", "sports");
 
         $("#nav-projects").addEventListener("click", (event) => {
           if (location.hash === "#/projects") {
+            event.preventDefault();
+            scrollTop();
+          }
+        });
+
+        $("#nav-career").addEventListener("click", (event) => {
+          if (location.hash === "#/career") {
             event.preventDefault();
             scrollTop();
           }
