@@ -6,10 +6,10 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>Florentin Joubert — e-Portfolio (INP-ENSEEIHT MF2E × CEA)</title>
+    <title>Florentin Joubert — e-Portfolio (Toulouse INP-ENSEEIHT MF2E × CEA)</title>
     <meta
       name="description"
-      content="Engineering e-Portfolio of Florentin Joubert — INP-ENSEEIHT MF2E Apprentice at CEA: projects, career, international mobility, passions, and civic engagement."
+      content="Engineering e-Portfolio of Florentin Joubert — Toulouse INP-ENSEEIHT MF2E Apprentice at CEA: projects, career, international mobility, passions, and civic engagement."
     />
     <meta name="author" content="Florentin Joubert" />
     <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml" />
@@ -32,8 +32,9 @@
         --lead: clamp(15px, 2.5vw, 18px);
         --nav-underline: #2997ff;
         --linkedin: #0a66c2;
-        --n7-blue: #2997ff;
-        --cea-red: #ef4444;
+        --n7-navy: #e2e8f0;
+        --n7-blue: #38bdf8;
+        --cea-red: #f43f5e;
         --todo-bg: rgba(245, 158, 11, 0.12);
         --todo-border: rgba(245, 158, 11, 0.55);
         --todo-text: #fbbf24;
@@ -49,8 +50,9 @@
         --shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
         --card-border: rgba(0, 0, 0, 0.12);
         --nav-underline: #0071e3;
+        --n7-navy: #1d2746;
         --n7-blue: #0055a4;
-        --cea-red: #d90429;
+        --cea-red: #e41b23;
         --todo-bg: rgba(245, 158, 11, 0.09);
         --todo-border: rgba(217, 119, 6, 0.5);
         --todo-text: #b45309;
@@ -106,7 +108,7 @@
         padding: 18px;
       }
 
-      /* Navigation principale & Logo INP N7 x CEA */
+      /* Navigation principale & Logo Toulouse INP N7 x CEA */
       header.nav {
         position: sticky;
         top: 0;
@@ -151,33 +153,29 @@
         text-decoration: none;
         display: inline-flex;
         align-items: center;
-        gap: 10px;
+        gap: 11px;
       }
 
-      .co-brand {
+      .dual-logo-pill {
         display: inline-flex;
         align-items: center;
-        gap: 6px;
-        padding: 4px 9px;
+        gap: 8px;
+        padding: 5px 11px;
         border: 1px solid var(--card-border);
-        border-radius: 999px;
-        background: var(--elev);
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 0.04em;
+        border-radius: 12px;
+        background: var(--surface);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
       }
 
-      .badge-n7 {
-        color: var(--n7-blue);
+      .dual-logo-pill svg {
+        display: block;
+        height: 24px;
+        width: auto;
       }
 
-      .badge-x {
-        color: var(--muted);
-        font-weight: 500;
-      }
-
-      .badge-cea {
-        color: var(--cea-red);
+      .brand-name {
+        font-size: 15.5px;
+        letter-spacing: -0.01em;
       }
 
       nav ul {
@@ -315,6 +313,8 @@
         border: 1px solid var(--card-border);
         border-radius: 14px;
         background: var(--elev);
+        display: flex;
+        flex-direction: column;
       }
 
       .chip {
@@ -340,7 +340,7 @@
         background: var(--elev);
       }
 
-      /* Marqueur uniquement pour les éléments à compléter plus tard */
+      /* Marqueur uniquement pour les éléments restant à compléter */
       .todo-marker {
         margin-top: 14px;
         padding: 12px 14px;
@@ -465,7 +465,7 @@
         z-index: -1;
         height: 220px;
         border-radius: 40px;
-        background: linear-gradient(135deg, #1f3a5f33, #2997ff22);
+        background: linear-gradient(135deg, #1d274633, #2997ff22);
         filter: blur(20px);
         pointer-events: none;
       }
@@ -559,10 +559,20 @@
       }
 
       .track-box {
-        padding: 12px 14px;
+        padding: 14px;
         border: 1px solid var(--card-border);
         border-radius: 12px;
         background: var(--surface);
+      }
+
+      .track-box ul {
+        margin: 8px 0 0;
+        padding-left: 18px;
+        font-size: 13.5px;
+      }
+
+      .track-box li {
+        margin-bottom: 4px;
       }
 
       .track-label {
@@ -574,6 +584,27 @@
         margin-bottom: 4px;
       }
 
+      /* Mobility Banner & Badges */
+      .employer-fit-banner {
+        margin-top: 18px;
+        padding: 16px 18px;
+        border-radius: 14px;
+        border: 1px solid color-mix(in oklab, var(--nav-underline) 35%, var(--card-border));
+        background: color-mix(in oklab, var(--nav-underline) 6%, var(--elev));
+      }
+
+      .pref-badge {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 6px;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        background: color-mix(in oklab, var(--nav-underline) 16%, transparent);
+        color: var(--nav-underline);
+        margin-bottom: 6px;
+      }
+
       /* Career : Carte LinkedIn & Carte Offre Pangea Propulsion */
       .linkedin-banner-card {
         overflow: hidden;
@@ -582,7 +613,7 @@
 
       .ln-cover {
         height: 92px;
-        background: linear-gradient(120deg, #0a66c2 0%, #1f3a5f 55%, #0f172a 100%);
+        background: linear-gradient(120deg, #0a66c2 0%, #1d2746 55%, #0f172a 100%);
       }
 
       .ln-body {
@@ -605,7 +636,7 @@
         height: 88px;
         border-radius: 50%;
         border: 4px solid var(--surface);
-        background: linear-gradient(135deg, #1f3a5f, #0a66c2);
+        background: linear-gradient(135deg, #1d2746, #0a66c2);
         color: #fff;
         display: flex;
         align-items: center;
@@ -621,7 +652,7 @@
         object-fit: cover;
       }
 
-      /* Job Ad Card (Style LinkedIn Job View) */
+      /* Job Ad Card */
       .job-header {
         display: flex;
         align-items: flex-start;
@@ -692,10 +723,10 @@
 
       .interview-row {
         display: grid;
-        grid-template-columns: 1.55fr 0.65fr;
+        grid-template-columns: 1.6fr 0.6fr;
         gap: 22px;
         align-items: center;
-        padding: 22px;
+        padding: 24px;
         border: 1px solid var(--card-border);
         border-radius: var(--radius);
         background: var(--surface);
@@ -703,7 +734,7 @@
       }
 
       .interview-row.reverse {
-        grid-template-columns: 0.65fr 1.55fr;
+        grid-template-columns: 0.6fr 1.6fr;
       }
 
       .interview-row.reverse .interview-visual {
@@ -715,8 +746,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 12px;
-        padding: 16px;
+        gap: 14px;
+        padding: 18px;
         border: 1px solid var(--card-border);
         border-radius: 16px;
         background: var(--elev);
@@ -724,8 +755,8 @@
       }
 
       .interview-person-photo {
-        width: 96px;
-        height: 96px;
+        width: 98px;
+        height: 98px;
         border-radius: 50%;
         border: 3px solid var(--linkedin);
         background: var(--surface);
@@ -745,8 +776,8 @@
       }
 
       .interview-company-logo {
-        width: 130px;
-        height: 46px;
+        width: 136px;
+        height: 48px;
         border-radius: 10px;
         border: 1px solid var(--card-border);
         background: #fff;
@@ -760,7 +791,8 @@
         font-weight: 700;
       }
 
-      .interview-company-logo img {
+      .interview-company-logo img,
+      .interview-company-logo svg {
         max-width: 100%;
         max-height: 100%;
         object-fit: contain;
@@ -833,7 +865,7 @@
       }
 
       /* Responsive */
-      @media (max-width: 1020px) {
+      @media (max-width: 1060px) {
         .cols-2,
         .cols-3,
         .dual-track-grid,
@@ -924,19 +956,37 @@
   <body>
     <header class="nav">
       <div class="nav-inner">
-        <!-- Logo INP N7 x CEA + Nom -->
+        <!-- Logo combiné Toulouse INP N7 × CEA -->
         <div class="brand">
-          <a href="#welcome" id="brand-home" aria-label="Florentin Joubert — INP N7 x CEA">
-            <span class="co-brand" title="INP-ENSEEIHT × CEA">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" opacity="0.35"/>
-                <path d="M7 15V9L12 15V9M14.5 9H18.5L15.5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <a href="#welcome" id="brand-home" aria-label="Toulouse INP N7 × CEA — Florentin Joubert">
+            <span class="dual-logo-pill" title="Toulouse INP-ENSEEIHT × CEA">
+              <svg viewBox="0 0 218 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <!-- Quart de cercle bleu Toulouse INP -->
+                <path d="M4 13C4 8.02944 8.02944 4 13 4V13H4Z" fill="var(--n7-blue)" />
+                <!-- Texte TOULOUSE -->
+                <text x="17" y="13" fill="var(--n7-navy)" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.6">TOULOUSE</text>
+                <!-- Monogramme INP -->
+                <rect x="4" y="17" width="4.2" height="23" fill="var(--n7-navy)" />
+                <path d="M12 40V17H16.2L27.5 32.5V17H31.7V40H27.7L16.2 24.2V40H12Z" fill="var(--n7-navy)" />
+                <path d="M12 24L27.5 39.5" stroke="var(--n7-blue)" stroke-width="3.2" stroke-linecap="round" />
+                <path d="M36 40V17H45.5C50.2 17 53 19.6 53 23.8C53 28 50.2 30.6 45.5 30.6H40.2V40H36ZM40.2 27.1H45.1C47.6 27.1 48.8 25.9 48.8 23.8C48.8 21.7 47.6 20.5 45.1 20.5H40.2V27.1Z" fill="var(--n7-navy)" />
+                <!-- Monogramme N7 -->
+                <path d="M62 40V17H66L77 32.2V17H81V40H77.2L66 24.5V40H62Z" fill="var(--n7-blue)" />
+                <path d="M84.5 17H99.5V20.2L90.2 40H85.8L94.8 20.6H84.5V17Z" fill="var(--n7-blue)" />
+
+                <!-- Séparateur X -->
+                <path d="M111 19L121 29M121 19L111 29" stroke="var(--muted)" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- Logo CEA rouge iconique + barre -->
+                <g transform="translate(132, 7)">
+                  <path d="M21 12.2C19.5 10.3 17.2 9.2 14.5 9.2C9.5 9.2 5.8 12.9 5.8 18C5.8 23.1 9.5 26.8 14.5 26.8C17.3 26.8 19.6 25.6 21.2 23.6" stroke="var(--cea-red)" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M27.5 18.2H42.2C42.2 13.1 38.8 9.2 34.2 9.2C29.4 9.2 25.8 13.1 25.8 18C25.8 23.1 29.5 26.8 34.6 26.8C37.8 26.8 40.3 25.5 41.8 23.5" stroke="var(--cea-red)" stroke-width="3.2" stroke-linecap="round" />
+                  <path d="M63.5 17.8C63.5 12.8 59.8 9.2 54.8 9.2C49.8 9.2 46.2 12.9 46.2 18C46.2 23.1 49.8 26.8 54.8 26.8C58.6 26.8 61.7 24.7 63.5 21.4M63.5 9.6V26.6" stroke="var(--cea-red)" stroke-width="3.2" stroke-linecap="round" />
+                  <rect x="6" y="31.5" width="58" height="3.2" rx="1.6" fill="var(--cea-red)" />
+                </g>
               </svg>
-              <span class="badge-n7">INP N7</span>
-              <span class="badge-x">×</span>
-              <span class="badge-cea">CEA</span>
             </span>
-            <span>Florentin Joubert</span>
+            <span class="brand-name">Florentin Joubert</span>
           </a>
         </div>
 
@@ -1011,7 +1061,7 @@
 
     <footer>
       <small>
-        © <span id="year"></span> Florentin Joubert — INP-ENSEEIHT MF2E Apprentice × CEA
+        © <span id="year"></span> Florentin Joubert — Toulouse INP-ENSEEIHT MF2E × CEA
       </small>
       <div class="footer-links">
         <a
@@ -1062,34 +1112,38 @@
           projects: [
             {
               slug: "cea-energy-management",
-              tags: ["Apprenticeship", "Energy Management", "Thermal & Fluid Systems", "CEA"],
+              tags: ["Apprenticeship", "Energy Management", "Sensor Networks", "Structural Integrity", "CEA"],
               en: {
-                title: "Energy Management Engineering Apprenticeship — CEA",
+                title: "Energy Management & Infrastructure Engineering Apprenticeship — CEA",
                 summary:
-                  "Engineering apprenticeship in energy management and thermal-fluid systems at CEA, conducted in parallel with my INP-ENSEEIHT MF2E degree (09/2026 – Present).",
+                  "Energy monitoring of external center buildings (PRTT), sensor network sizing, subcontractor contract management, and end-to-end deployment of a new engineering methodology (09/2026 – Present).",
                 body: `
-                  <p><strong>Context:</strong> Working as an Apprentice Engineer in Energy Management at the French Alternative Energies and Atomic Energy Commission (CEA), alongside my engineering studies in Fluid Mechanics, Energetics & Environment (MF2E) at INP-ENSEEIHT.</p>
-                  <p><strong>Core Focus:</strong></p>
+                  <p><strong>Context:</strong> Working as an Apprentice Engineer in Energy Management at the French Alternative Energies and Atomic Energy Commission (CEA), in parallel with my MF2E engineering curriculum at Toulouse INP-ENSEEIHT.</p>
+                  <p><strong>Key Missions & Responsibilities:</strong></p>
                   <ul>
-                    <li>Analysis and monitoring of thermal and energetic system performance across technical installations.</li>
-                    <li>Instrumentation data processing, energy optimization diagnostics, and engineering reporting in a high-precision R&D environment.</li>
+                    <li><strong>Building Energy Monitoring (PRTT):</strong> Conducting energy performance monitoring across external facility buildings, including sizing and specifying the instrumentation/sensor network, processing operational datasets, and authoring technical assessment reports.</li>
+                    <li><strong>Subcontractor & Technical Contract Management:</strong> Managing external contractor agreements covering both energy management operations and structural integrity monitoring.</li>
+                    <li><strong>End-to-End Methodology Deployment:</strong> Leading the design, validation, and operational rollout of a new internal engineering method from initial scoping to full deployment (A-to-Z project ownership).</li>
                   </ul>
+                  <p><strong>Skills Mobilized:</strong> Thermal & energy diagnostics, sensor network architecture, data analysis, contractor management, and autonomous project leadership.</p>
                   <div class="todo-marker">
-                    <strong>[TO COMPLETE — Specific CEA Missions & Outcomes]:</strong><br />
-                    Add 2–3 non-confidential bullet points describing your concrete missions, software tools, and measurable achievements at CEA, plus an illustrative image at <code>/assets/projects/cea-apprenticeship/cover.jpg</code>.
+                    <strong>[TO COMPLETE — Visual Illustration]:</strong><br />
+                    Optionally add a non-confidential diagram or energy monitoring schema at <code>/assets/projects/cea-apprenticeship/cover.jpg</code>.
                   </div>
                 `,
               },
               fr: {
-                title: "Alternance Ingénieur — Energy Management (CEA)",
+                title: "Alternance Ingénieur — Energy Management & Intégrité Structurelle (CEA)",
                 summary:
-                  "Alternance en gestion de l'énergie et systèmes thermiques au CEA, en parallèle du cursus ingénieur MF2E à l'INP-ENSEEIHT (09/2026 – Aujourd'hui).",
+                  "Suivi énergétique des bâtiments extérieurs (PRTT), dimensionnement de réseaux de capteurs, gestion de contrats sous-traitants et déploiement de méthode de A à Z (09/2026 – Aujourd'hui).",
                 body: `
-                  <p><strong>Contexte :</strong> Élève-ingénieur en alternance au Commissariat à l'énergie atomique et aux énergies alternatives (CEA), en parallèle de ma formation MF2E à l'INP-ENSEEIHT.</p>
-                  <div class="todo-marker">
-                    <strong>[À COMPLÉTER — Missions & Résultats CEA] :</strong><br />
-                    Ajoute 2 à 3 points concrets (libres de confidentialité) détaillant tes missions, outils et résultats au CEA.
-                  </div>
+                  <p><strong>Contexte :</strong> Élève-ingénieur en alternance au CEA en parallèle du cursus ingénieur MF2E à Toulouse INP-ENSEEIHT.</p>
+                  <p><strong>Missions principales :</strong></p>
+                  <ul>
+                    <li><strong>Suivi énergétique des bâtiments extérieurs (PRTT) :</strong> dimensionnement du réseau de capteurs, traitement et analyse des données énergétiques, rédaction de rapports techniques.</li>
+                    <li><strong>Gestion de contrats de sous-traitants :</strong> pilotage et suivi de prestations liées à la gestion énergétique et à l’intégrité structurelle.</li>
+                    <li><strong>Déploiement d’une nouvelle méthode :</strong> conception, structuration et déploiement opérationnel complet (projet mené de A à Z).</li>
+                  </ul>
                 `,
               },
               media: { cover: "/assets/projects/cea-apprenticeship/cover.jpg" },
@@ -1107,7 +1161,7 @@
                   <ul>
                     <li>Executed static mechanical test campaigns on metallic and structural material specimens under controlled loading conditions.</li>
                     <li>Designed and implemented a standardized test protocol and per-specimen tracking workflow to guarantee full traceability.</li>
-                    <li>Processed and analyzed mechanical test datasets to verify structural properties against client standards.</li>
+                    <li>Processed and analyzed mechanical test datasets to verify structural properties against client specifications.</li>
                     <li>Authored validated, client-ready technical test reports.</li>
                   </ul>
                   <p><strong>Outcome:</strong> Delivered reliable, reproducible mechanical characterization campaigns while reinforcing experimental rigor and structural mechanics fundamentals.</p>
@@ -1213,16 +1267,17 @@
               href: "/assets/CV_Florentin_Joubert_EN.pdf",
             },
             home: {
-              chip: "INP-ENSEEIHT · MF2E · Apprentice @ CEA",
+              chip: "Toulouse INP-ENSEEIHT · MF2E · Apprentice @ CEA",
               subtitle:
-                "Apprentice Engineer in Energy Management @ CEA | INP-ENSEEIHT (MF2E) — Structural Mechanics, Materials Testing & CAD",
+                "Apprentice Engineer in Energy Management @ CEA | Toulouse INP-ENSEEIHT (MF2E) — Structural Mechanics, Materials Testing & CAD",
               intro: `
                 I am currently a first-year engineering apprentice in <strong>Energy Management at the CEA</strong>
                 (French Alternative Energies and Atomic Energy Commission), while pursuing my Master’s degree in
-                <strong>MF2E</strong> (Fluid Mechanics, Energetics & Environment) at <strong>INP-ENSEEIHT</strong> in Toulouse.
-                In my daily work at CEA, I analyze thermal-fluid and energy systems, operate instrumentation, and process experimental data
-                within a demanding research environment. Building on my prior experience in <strong>static mechanical testing, multi-sensor metrology, and 3D CAD</strong>,
-                I aim to leverage this dual energetics and structural mechanics background to design <strong>turbomachinery for space propulsion</strong>.
+                <strong>MF2E</strong> (Fluid Mechanics, Energetics & Environment) at <strong>Toulouse INP-ENSEEIHT</strong>.
+                In my role at CEA, I manage building energy monitoring (PRTT) through sensor network sizing and data analysis,
+                oversee subcontractor contracts covering energy performance and structural integrity, and lead the end-to-end deployment
+                of new engineering methodologies. Combining this operational responsibility with my background in <strong>static mechanical testing,
+                multi-sensor metrology, and 3D CAD</strong>, I aim to design <strong>turbomachinery for space propulsion</strong>.
               `,
               pitchIntro: "Watch my 3-minute English elevator pitch:",
               videoFallback: "Your browser does not support HTML5 video.",
@@ -1250,15 +1305,16 @@
               href: "/assets/CV_Florentin_Joubert_FR.pdf",
             },
             home: {
-              chip: "INP-ENSEEIHT · MF2E · Alternant @ CEA",
+              chip: "Toulouse INP-ENSEEIHT · MF2E · Alternant @ CEA",
               subtitle:
-                "Ingénieur alternant Energy Management @ CEA | INP-ENSEEIHT (MF2E) — Mécanique des structures, essais matériaux & CAO",
+                "Ingénieur alternant Energy Management @ CEA | Toulouse INP-ENSEEIHT (MF2E) — Mécanique des structures, essais matériaux & CAO",
               intro: `
-                Actuellement élève-ingénieur en première année à l’<strong>INP-ENSEEIHT</strong> en spécialité
+                Actuellement élève-ingénieur en première année à <strong>Toulouse INP-ENSEEIHT</strong> en spécialité
                 <strong>MF2E</strong> (Mécanique des Fluides, Énergétique & Environnement), j’effectue mon alternance
-                en <strong>Energy Management au CEA</strong>. Au quotidien, j’y analyse la performance de systèmes thermiques et énergétiques
-                et j’exploite des données expérimentales dans un environnement de recherche exigeant. Fort de mes expériences précédentes
-                en <strong>essais mécaniques statiques, métrologie et CAO 3D</strong>, je souhaite mettre cette double compétence
+                en <strong>Energy Management au CEA</strong>. J’y pilote le suivi énergétique de bâtiments (PRTT) — du dimensionnement
+                des réseaux de capteurs au traitement des données — ainsi que la gestion de contrats de sous-traitants liés à l’énergie
+                et à l’intégrité structurelle, tout en déployant une nouvelle méthodologie de A à Z. Fort de mes expériences en
+                <strong>essais mécaniques statiques, métrologie et CAO 3D</strong>, je souhaite mettre cette double compétence
                 au service de la <strong>conception mécanique de turbomachines pour la propulsion spatiale</strong>.
               `,
               pitchIntro: "Découvrez mon Elevator Pitch en anglais :",
@@ -1364,7 +1420,7 @@
           });
         }
 
-        /* Frise chronologique avec bloc parallèle INP-ENSEEIHT x CEA */
+        /* Frise chronologique avec double-cursus parallèle ENSEEIHT x CEA */
         function renderTimelineHTML(lang) {
           const pastItems =
             lang === "en"
@@ -1434,14 +1490,23 @@
                   </div>
                   <div class="dual-track-grid">
                     <div class="track-box">
-                      <span class="track-label" style="color:var(--n7-blue);">Engineering School · INP-ENSEEIHT</span>
+                      <span class="track-label" style="color:var(--n7-blue);">Engineering School · Toulouse INP-ENSEEIHT</span>
                       <div><strong>Master’s Level Engineering Degree — MF2E</strong></div>
                       <div class="small">Fluid Mechanics, Energetics & Environment — Toulouse, France</div>
+                      <ul>
+                        <li>Fluid mechanics, thermodynamics, energy conversion & numerical modeling.</li>
+                        <li>International mobility semester planned in Semester 9.</li>
+                      </ul>
                     </div>
                     <div class="track-box">
-                      <span class="track-label" style="color:var(--cea-red);">Host Company · CEA</span>
+                      <span class="track-label" style="color:var(--cea-red);">Host Organization · CEA</span>
                       <div><strong>Apprentice Engineer — Energy Management</strong></div>
                       <div class="small">French Alternative Energies and Atomic Energy Commission</div>
+                      <ul>
+                        <li>Energy monitoring of external center buildings (PRTT): sensor network sizing, data processing & reporting.</li>
+                        <li>Management of subcontractor contracts for energy management and structural integrity.</li>
+                        <li>End-to-end design and deployment of a new operational method (A-to-Z project).</li>
+                      </ul>
                     </div>
                   </div>
                 </div>
@@ -1454,14 +1519,23 @@
                   </div>
                   <div class="dual-track-grid">
                     <div class="track-box">
-                      <span class="track-label" style="color:var(--n7-blue);">École d’ingénieurs · INP-ENSEEIHT</span>
+                      <span class="track-label" style="color:var(--n7-blue);">École d’ingénieurs · Toulouse INP-ENSEEIHT</span>
                       <div><strong>Diplôme d’ingénieur — Spécialité MF2E</strong></div>
                       <div class="small">Mécanique des Fluides, Énergétique & Environnement — Toulouse</div>
+                      <ul>
+                        <li>Mécanique des fluides, thermodynamique, énergétique et simulation numérique.</li>
+                        <li>Semestre d’échange international prévu au Semestre 9.</li>
+                      </ul>
                     </div>
                     <div class="track-box">
                       <span class="track-label" style="color:var(--cea-red);">Entreprise d’accueil · CEA</span>
                       <div><strong>Ingénieur alternant — Energy Management</strong></div>
                       <div class="small">Commissariat à l’énergie atomique et aux énergies alternatives</div>
+                      <ul>
+                        <li>Suivi énergétique des bâtiments extérieurs (PRTT) : dimensionnement de capteurs, traitement de données et rapports.</li>
+                        <li>Gestion des contrats de sous-traitants (gestion énergétique et intégrité structurelle).</li>
+                        <li>Déploiement complet d’une nouvelle méthode de A à Z.</li>
+                      </ul>
                     </div>
                   </div>
                 </div>
@@ -1492,7 +1566,7 @@
                     <span class="chip">Engineering & R&D</span>
                     <h2 class="h2" style="margin-top:8px;">Technical Projects</h2>
                     <p class="lead">
-                      Discover my work in energy management, static mechanical testing, multi-sensor metrology, and 3D CAD prototyping.
+                      Discover my work in energy management at CEA, static mechanical testing, multi-sensor metrology, and 3D CAD prototyping.
                     </p>
                     <a class="btn primary" href="#/projects">Explore Projects →</a>
                   </div>
@@ -1515,7 +1589,7 @@
                   <span class="chip">Ingénierie & R&D</span>
                   <h2 class="h2" style="margin-top:8px;">Projets techniques</h2>
                   <p class="lead">
-                    Découvrez mes expériences en gestion de l’énergie, essais mécaniques statiques, métrologie et prototypage CAO 3D.
+                    Découvrez mes réalisations au CEA, en essais mécaniques statiques, métrologie et prototypage CAO 3D.
                   </p>
                   <a class="btn primary" href="#/projects">Voir mes projets →</a>
                 </div>
@@ -1532,72 +1606,114 @@
           `;
         }
 
-        /* Onglet Mobility */
+        /* Onglet Mobility : 3 destinations + motivation enrichie + faisabilité employeur CEA */
         function mobilityHTML(lang) {
           if (lang === "en") {
             return `
               <section id="mobility" class="section">
                 <div class="card fade">
-                  <span class="chip">Global Outlook</span>
+                  <span class="chip">Global Outlook · Semester 9 Exchange</span>
                   <h2 class="h2" style="margin-top:8px;">International Mobility Projects</h2>
                   <p class="lead">
-                    As part of my engineering curriculum at INP-ENSEEIHT, I am planning a 17-week international experience aligned with my MF2E specialization and my apprenticeship at CEA:
+                    As part of my engineering degree at Toulouse INP-ENSEEIHT, I am preparing a one-semester academic exchange abroad to broaden my technical perspective in aerospace, fluid mechanics, and energy engineering:
                   </p>
-                  <div class="grid cols-3" style="margin-top:14px;">
+
+                  <div class="grid cols-3" style="margin-top:16px;">
+                    <!-- Option 1 : Brésil - UNESP -->
                     <div class="subcard">
-                      <h3 class="h3">Option 1 — Aerospace & Propulsion</h3>
-                      <p class="small"><strong>Destination:</strong> [TO COMPLETE: e.g., Germany (DLR / TU Munich) or Canada]</p>
-                      <p><strong>Focus:</strong> Deepen expertise in turbomachinery aerodynamics, structural mechanics, and high-temperature materials in an international R&D center.</p>
-                      <p><strong>Synergy with CEA:</strong> Strengthens experimental and fluid-thermal modeling skills transferable to CEA energy systems.</p>
+                      <span class="pref-badge">🇧🇷 Option 1 · South America</span>
+                      <h3 class="h3">Universidade Estadual Paulista ‘Júlio de Mesquita Filho’ (UNESP)</h3>
+                      <p class="small"><strong>Location:</strong> São Paulo State, Brazil</p>
+                      <p>
+                        <strong>Motivation:</strong> Brazil—and particularly the state of São Paulo—is experiencing rapid industrial and technological growth, anchored by a world-leading aerospace ecosystem (home to Embraer and major propulsion/aeronautical research hubs). UNESP stands out among Brazil’s top public research universities for its excellence in mechanical, aeronautical, and energy engineering, offering specialized academic tracks directly aligned with the turbomachinery and propulsion projects I intend to pursue after graduation.
+                      </p>
+                      <p style="margin-bottom:0;">
+                        <strong>Added Value:</strong> Immersing myself in a fast-evolving engineering and research culture while developing adaptability in an international, multicultural environment.
+                      </p>
                     </div>
+
+                    <!-- Option 2 : Espagne - UPV / UPC -->
                     <div class="subcard">
-                      <h3 class="h3">Option 2 — Energy & Thermal Systems</h3>
-                      <p class="small"><strong>Destination:</strong> [TO COMPLETE: e.g., Switzerland (EPFL / ETH) or Scandinavia]</p>
-                      <p><strong>Focus:</strong> Study advanced energy conversion, decarbonized thermal systems, and simulation tools in an English-speaking research environment.</p>
-                      <p><strong>Synergy with CEA:</strong> Directly supports my Energy Management missions at CEA through international scientific benchmarking.</p>
+                      <span class="pref-badge">🇪🇸 Option 2 · Europe (Top Academic Fit)</span>
+                      <h3 class="h3">Universitat Politècnica de València (UPV) / UPC</h3>
+                      <p class="small"><strong>Location:</strong> Valencia (Preferred) or Catalonia, Spain</p>
+                      <p>
+                        <strong>Motivation:</strong> Both Spanish technical universities offer top-tier programs in aerospace and fluid-mechanical systems. I hold a strong preference for <strong>UPV (Valencia)</strong> due to its extensive graduate-level course offerings matching my exact specialization: <em>Master in Computational Fluid Mechanics (CFD)</em>, <em>Master in Space Engineering</em>, <em>Master in Mechanical Engineering</em>, and <em>Maintenance Engineering</em> (complemented by <strong>UPC’s</strong> tracks in <em>Aerospace Engineering</em> and <em>Naval & Marine Engineering</em>).
+                      </p>
+                      <p style="margin-bottom:0;">
+                        <strong>Added Value:</strong> Direct academic continuity with MF2E, intensive CFD and space propulsion coursework, and strengthening my Spanish (currently A2) alongside technical English.
+                      </p>
                     </div>
+
+                    <!-- Option 3 : Chine - Sun Yat-Sen University -->
                     <div class="subcard">
-                      <h3 class="h3">Option 3 — Mechanical Testing & Metrology</h3>
-                      <p class="small"><strong>Destination:</strong> [TO COMPLETE: e.g., United Kingdom (Cranfield) or Netherlands (TU Delft)]</p>
-                      <p><strong>Focus:</strong> Combine experimental structural characterization and advanced instrumentation within a leading European engineering lab.</p>
-                      <p><strong>Synergy with CEA:</strong> Builds on my CEA metrology background and enhances experimental validation capabilities.</p>
+                      <span class="pref-badge">🇨🇳 Option 3 · Asia-Pacific</span>
+                      <h3 class="h3">Sun Yat-Sen University (SYSU)</h3>
+                      <p class="small"><strong>Location:</strong> Guangdong Province, China</p>
+                      <p>
+                        <strong>Motivation:</strong> China has established itself as a major global force in technological innovation, advanced manufacturing, and engineering competitiveness alongside Europe. Experiencing this ecosystem firsthand in the Greater Bay Area—one of the world’s most dynamic hubs for high-tech entrepreneurship and industrial scale-up—would broaden my international network and expose me to fast-paced industrial innovation.
+                      </p>
+                      <p style="margin-bottom:0;">
+                        <strong>Added Value:</strong> Understanding global supply chains, technological entrepreneurship, and cross-cultural engineering collaboration in an increasingly interconnected world.
+                      </p>
                     </div>
                   </div>
-                  <div class="todo-marker">
-                    <strong>[TO COMPLETE — Finalize Destinations & Dates]:</strong><br />
-                    Confirm your exact 3 target institutions/countries, period, and feasibility validated with your CEA tutor.
+
+                  <!-- Faisabilité & Accompagnement Employeur (CEA) -->
+                  <div class="employer-fit-banner">
+                    <h3 class="h3" style="margin-bottom:6px;">🤝 Employer Compatibility & Support (CEA)</h3>
+                    <p style="margin:0;">
+                      My host organization (<strong>CEA</strong>) is fully supportive of a one-semester academic exchange abroad: during the mobility period, my apprenticeship contract is temporarily paused and CEA provides dedicated <strong>financial assistance for international mobility</strong>. While destinations such as <strong>Brazil (UNESP)</strong> and <strong>Spain (UPV / UPC)</strong> present no administrative obstacles, an exchange in <strong>China (Sun Yat-Sen University)</strong> would be subject to standard CEA security and clearance verification during the application review.
+                    </p>
                   </div>
                 </div>
               </section>
             `;
           }
+
           return `
             <section id="mobility" class="section">
               <div class="card fade">
-                <span class="chip">Ouverture internationale</span>
+                <span class="chip">Ouverture internationale · Semestre d’échange (S9)</span>
                 <h2 class="h2" style="margin-top:8px;">Projets de mobilité internationale</h2>
                 <p class="lead">
-                  Trois pistes de mobilité internationale construites en cohérence avec la spécialité MF2E et mon alternance au CEA :
+                  Dans le cadre de mon cursus ingénieur à Toulouse INP-ENSEEIHT, je prépare un semestre d’échange universitaire à l’étranger en cohérence avec ma spécialité MF2E et mon projet professionnel :
                 </p>
-                <div class="grid cols-3" style="margin-top:14px;">
+
+                <div class="grid cols-3" style="margin-top:16px;">
                   <div class="subcard">
-                    <h3 class="h3">Projet 1 — Aérospatiale & Propulsion</h3>
-                    <p class="small"><strong>Destination :</strong> [À COMPLÉTER : ex. Allemagne (DLR / TU Munich) ou Canada]</p>
-                    <p><strong>Objectifs :</strong> Approfondir la conception mécanique de turbomachines et la mécanique des fluides/structures à l’international.</p>
-                    <p><strong>Synergie CEA :</strong> Transfert de compétences en modélisation et essais expérimentaux.</p>
+                    <span class="pref-badge">🇧🇷 Option 1 · Amérique du Sud</span>
+                    <h3 class="h3">Universidade Estadual Paulista ‘Júlio de Mesquita Filho’ (UNESP)</h3>
+                    <p class="small"><strong>Localisation :</strong> État de São Paulo, Brésil</p>
+                    <p>
+                      <strong>Motivations :</strong> Le Brésil — et tout particulièrement l’État de São Paulo — connaît un essor industriel et technologique soutenu, porté par un écosystème aérospatial de premier plan (autour d’Embraer et de grands pôles de recherche). L’UNESP se distingue par l’excellence de ses formations en génie mécanique, aéronautique et énergétique, proposant des parcours uniques en adéquation directe avec les projets de propulsion et turbomachines que je souhaite poursuivre après mon diplôme.
+                    </p>
                   </div>
+
                   <div class="subcard">
-                    <h3 class="h3">Projet 2 — Systèmes énergétiques & Thermique</h3>
-                    <p class="small"><strong>Destination :</strong> [À COMPLÉTER : ex. Suisse (EPFL/ETH) ou Europe du Nord]</p>
-                    <p><strong>Objectifs :</strong> Perfectionner l’anglais technique et étudier l’optimisation énergétique et thermique.</p>
-                    <p><strong>Synergie CEA :</strong> Lien direct avec mes missions d’alternance en Energy Management au CEA.</p>
+                    <span class="pref-badge">🇪🇸 Option 2 · Europe (Préférence académique)</span>
+                    <h3 class="h3">Universitat Politècnica de València (UPV) / UPC</h3>
+                    <p class="small"><strong>Localisation :</strong> Valence (préférence) ou Catalogne, Espagne</p>
+                    <p>
+                      <strong>Motivations :</strong> Ma préférence se porte sur l’<strong>UPV (Valence)</strong> qui offre un choix de masters parfaitement alignés avec mon projet : <em>Mecánica de Fluidos Computacional (CFD)</em>, <em>Space Engineering</em>, <em>Ingeniería Mecánica</em> et <em>Ingeniería del Mantenimiento</em> (en complément des parcours <em>Enginyeria Aeroespacial</em> et <em>Naval/Nàutica</em> de l’<strong>UPC</strong>). Ce semestre permettrait également de renforcer mon espagnol (niveau A2) et mon anglais technique.
+                    </p>
                   </div>
+
                   <div class="subcard">
-                    <h3 class="h3">Projet 3 — Essais mécaniques & Instrumentation</h3>
-                    <p class="small"><strong>Destination :</strong> [À COMPLÉTER : ex. Royaume-Uni (Cranfield) ou Pays-Bas (TU Delft)]</p>
-                    <p><strong>Objectifs :</strong> Développer des méthodes de caractérisation mécanique et d’instrumentation avancée.</p>
-                    <p><strong>Synergie CEA :</strong> Continuité avec mon parcours métrologie et validation expérimentale.</p>
+                    <span class="pref-badge">🇨🇳 Option 3 · Asie-Pacifique</span>
+                    <h3 class="h3">Sun Yat-Sen University (SYSU)</h3>
+                    <p class="small"><strong>Localisation :</strong> Province du Guangdong, Chine</p>
+                    <p>
+                      <strong>Motivations :</strong> La Chine démontre une compétitivité technologique majeure face à l’Europe et constitue un acteur économique et entrepreneurial de premier plan. Découvrir cet environnement de pointe permettrait d’élargir mon réseau international, d’appréhender la culture de l’innovation et du business à grande échelle dans un monde toujours plus interdépendant.
+                    </p>
                   </div>
+                </div>
+
+                <div class="employer-fit-banner">
+                  <h3 class="h3" style="margin-bottom:6px;">🤝 Faisabilité & Accompagnement Employeur (CEA)</h3>
+                  <p style="margin:0;">
+                    Mon entreprise d’accueil (<strong>CEA</strong>) ne met aucun frein à un départ sur un semestre d’échange universitaire : le contrat d’alternance est mis en pause durant la mobilité et le CEA propose une <strong>aide financière au départ à l’étranger</strong>. Les destinations <strong>Brésil (UNESP)</strong> et <strong>Espagne (UPV / UPC)</strong> sont pleinement compatibles ; seule la <strong>Chine (Sun Yat-Sen University)</strong> fera l’objet d’une validation préalable au regard des règles de sécurité du CEA lors du montage des dossiers.
+                  </p>
                 </div>
               </div>
             </section>
@@ -1671,7 +1787,7 @@
                   </p>
                   <div class="todo-marker">
                     <strong>[TO COMPLETE — Civic Engagement Details]:</strong><br />
-                    Describe your civic or associative initiative (organization, period, your concrete role, and actions carried out).
+                    Describe your civic or associative initiative (organization, period, your concrete role, and actions carried out/planned).
                   </div>
                 </div>
               </section>
@@ -1831,13 +1947,22 @@
           `;
         }
 
-        /* Onglet Career — Lecture fluide, Offre Pangea Propulsion façon LinkedIn, Profil LinkedIn visuel & Interviews en quinconce */
+        /* Onglet Career — Lecture fluide, Offre Pangea Propulsion, Profil LinkedIn & Interviews complétées en quinconce */
         function renderCareerHTML(lang) {
           const pangeaLogoSVG = `
             <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
               <path d="M20 4L32 32L20 26L8 32L20 4Z" fill="#38bdf8"/>
               <path d="M20 4L26 29L20 26V4Z" fill="#0284c7"/>
               <circle cx="20" cy="18" r="3" fill="#f97316"/>
+            </svg>
+          `;
+
+          const ceaLogoMiniSVG = `
+            <svg width="86" height="34" viewBox="0 0 72 38" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M21 12.2C19.5 10.3 17.2 9.2 14.5 9.2C9.5 9.2 5.8 12.9 5.8 18C5.8 23.1 9.5 26.8 14.5 26.8C17.3 26.8 19.6 25.6 21.2 23.6" stroke="#e41b23" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M27.5 18.2H42.2C42.2 13.1 38.8 9.2 34.2 9.2C29.4 9.2 25.8 13.1 25.8 18C25.8 23.1 29.5 26.8 34.6 26.8C37.8 26.8 40.3 25.5 41.8 23.5" stroke="#e41b23" stroke-width="3.2" stroke-linecap="round" />
+              <path d="M63.5 17.8C63.5 12.8 59.8 9.2 54.8 9.2C49.8 9.2 46.2 12.9 46.2 18C46.2 23.1 49.8 26.8 54.8 26.8C58.6 26.8 61.7 24.7 63.5 21.4M63.5 9.6V26.6" stroke="#e41b23" stroke-width="3.2" stroke-linecap="round" />
+              <rect x="6" y="31.5" width="58" height="3.2" rx="1.6" fill="#e41b23" />
             </svg>
           `;
 
@@ -1870,16 +1995,16 @@
                     </div>
                     <h2 class="h2" style="margin-bottom:4px;">Florentin Joubert</h2>
                     <p style="margin:0 0 6px; font-weight:500;">
-                      Apprentice Engineer in Energy Management @ CEA | INP-ENSEEIHT (MF2E) — Structural Mechanics, Materials Testing & 3D CAD
+                      Apprentice Engineer in Energy Management @ CEA | Toulouse INP-ENSEEIHT (MF2E) — Structural Mechanics, Materials Testing & 3D CAD
                     </p>
                     <p class="small" style="margin:0;">
-                      Toulouse, Occitanie, France · Commissariat à l’énergie atomique et aux énergies alternatives (CEA) · INP-ENSEEIHT
+                      Toulouse, Occitanie, France · Commissariat à l’énergie atomique et aux énergies alternatives (CEA) · Toulouse INP-ENSEEIHT
                     </p>
                   </div>
                 </div>
               </section>
 
-              <!-- Target Job Ad (LinkedIn-style card for Pangea Propulsion) -->
+              <!-- Target Job Ad (Pangea Propulsion) -->
               <section class="section">
                 <div class="card fade">
                   <div class="job-header">
@@ -1957,7 +2082,7 @@
                 </div>
               </section>
 
-              <!-- Industry Interviews (Staggered Layout / En quinconce) -->
+              <!-- Industry Interviews (En quinconce) -->
               <section class="section">
                 <div style="margin-bottom:14px;">
                   <span class="chip">Industry Insights · My Job Glasses®</span>
@@ -1965,61 +2090,59 @@
                 </div>
 
                 <div class="interview-list">
-                  <!-- Interview 1 : Texte à gauche, Photo + Logo entreprise à droite -->
+                  <!-- Interview 1 : David Palma-De-Barros (Texte à gauche, Photo + Logo CEA à droite) -->
                   <article class="interview-row fade">
                     <div>
-                      <h3 class="h3">Interview #1 — [Professional Name & Job Title]</h3>
+                      <span class="chip" style="margin-bottom:6px;">Materials & R&D Engineering</span>
+                      <h3 class="h3">David Palma-De-Barros — Research Engineer in Material Properties (CEA)</h3>
                       <p>
-                        <strong>Background & Context:</strong> [TO COMPLETE: Who you met, their engineering role, and company]
-                      </p>
-                      <p>
-                        <strong>Why This Exchange:</strong> [TO COMPLETE: Why you reached out to them regarding propulsion, mechanical design, or energy engineering]
+                        <strong>Why This Exchange:</strong> Alongside fluid mechanics and structural design, material behavior under extreme constraints is a core pillar of aerospace and energy engineering. I wanted to explore the breadth of materials engineering and specifically clarify the day-to-day differences between a <em>Research Engineer (Ingénieur-chercheur)</em> and a fundamental <em>Researcher (Chercheur)</em> within a major R&D organization like CEA.
                       </p>
                       <p style="margin-bottom:0;">
-                        <strong>Key Takeaways:</strong> [TO COMPLETE: Concrete insights gained about daily engineering work, key skills, and career advice]
+                        <strong>Key Takeaways:</strong> Materials engineering is inherently multidisciplinary and can be approached from complementary angles—through mechanical and fluid-mechanics modeling, atomic-scale chemistry, or electrical characterization—depending on the targeted industrial application. Furthermore, David highlighted how the Research Engineer works hand-in-hand with fundamental researchers while staying focused on applied development, experimental instrumentation, and concrete technological problem-solving. This balance between scientific rigor and hands-on engineering aligns closely with the career path I am pursuing.
                       </p>
                       <div class="todo-marker">
-                        <strong>[TO COMPLETE — Interview #1]:</strong> Add the summary, interviewee photo (<code>/assets/interviews/person1.jpg</code>), and company logo (<code>/assets/interviews/company1.png</code>).
+                        <strong>[TO COMPLETE — Interviewee Photo]:</strong><br />
+                        Add David Palma-De-Barros’s LinkedIn photo at <code>/assets/interviews/person1.jpg</code> (CEA logo is already embedded).
                       </div>
                     </div>
 
                     <div class="interview-visual">
                       <div class="interview-person-photo">
-                        <img src="/assets/interviews/person1.jpg" alt="Interviewee 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                        <span style="display:none;">Photo<br/>LinkedIn</span>
+                        <img src="/assets/interviews/person1.jpg" alt="David Palma-De-Barros" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <span style="display:none;">David<br/>Palma-De-Barros</span>
                       </div>
-                      <div class="interview-company-logo">
-                        <img src="/assets/interviews/company1.png" alt="Company 1 Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                        <span style="display:none;">COMPANY LOGO</span>
+                      <div class="interview-company-logo" title="CEA">
+                        <img src="/assets/interviews/company1.png" alt="CEA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <span style="display:none;">${ceaLogoMiniSVG}</span>
                       </div>
                     </div>
                   </article>
 
-                  <!-- Interview 2 (En quinconce) : Photo + Logo entreprise à gauche, Texte à droite -->
+                  <!-- Interview 2 (En quinconce) : Céline Leprêtre (Photo + Logo entreprise à gauche, Texte à droite) -->
                   <article class="interview-row reverse fade">
                     <div>
-                      <h3 class="h3">Interview #2 — [Professional Name & Job Title]</h3>
+                      <span class="chip" style="margin-bottom:6px;">Career Strategy & Structural Materials</span>
+                      <h3 class="h3">Céline Leprêtre — Structural Materials Engineer (5 Years Post-Graduation)</h3>
                       <p>
-                        <strong>Background & Context:</strong> [TO COMPLETE: Who you met, their engineering role, and company]
-                      </p>
-                      <p>
-                        <strong>Why This Exchange:</strong> [TO COMPLETE: Why their career path was relevant to your goals]
+                        <strong>Why This Exchange:</strong> Having thoroughly enjoyed my final-year DUT technician internship—and during a period of reflection before securing my apprenticeship—I questioned whether to enter the workforce directly as a technician or commit to a three-year engineering degree. Speaking with Céline, who has five years of post-graduation experience in structural materials, offered valuable hindsight on career progression.
                       </p>
                       <p style="margin-bottom:0;">
-                        <strong>Key Takeaways:</strong> [TO COMPLETE: What you learnt and how it influences your engineering projects and job search]
+                        <strong>Key Takeaways:</strong> Our discussion confirmed that a technician role would have limited my long-term fulfillment: as someone naturally driven to propose process improvements and technical innovations, organizational glass ceilings in technician positions often restrict autonomy and recognition—with stark differences between private industry and public research. Pursuing an engineering degree unlocks significantly broader career mobility and project ownership. Crucially, Céline emphasized that my hands-on DUT and laboratory testing background is a major competitive asset compared to a purely theoretical preparatory track.
                       </p>
                       <div class="todo-marker">
-                        <strong>[TO COMPLETE — Interview #2]:</strong> Add the summary, interviewee photo (<code>/assets/interviews/person2.jpg</code>), and company logo (<code>/assets/interviews/company2.png</code>).
+                        <strong>[TO COMPLETE — Photo & Company Logo]:</strong><br />
+                        Add Céline Leprêtre’s LinkedIn photo at <code>/assets/interviews/person2.jpg</code> and her company logo at <code>/assets/interviews/company2.png</code>.
                       </div>
                     </div>
 
                     <div class="interview-visual">
                       <div class="interview-person-photo">
-                        <img src="/assets/interviews/person2.jpg" alt="Interviewee 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                        <span style="display:none;">Photo<br/>LinkedIn</span>
+                        <img src="/assets/interviews/person2.jpg" alt="Céline Leprêtre" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <span style="display:none;">Céline<br/>Leprêtre</span>
                       </div>
                       <div class="interview-company-logo">
-                        <img src="/assets/interviews/company2.png" alt="Company 2 Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                        <img src="/assets/interviews/company2.png" alt="Company Logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                         <span style="display:none;">COMPANY LOGO</span>
                       </div>
                     </div>
@@ -2058,10 +2181,10 @@
                   </div>
                   <h2 class="h2" style="margin-bottom:4px;">Florentin Joubert</h2>
                   <p style="margin:0 0 6px; font-weight:500;">
-                    Élève-ingénieur en alternance Energy Management @ CEA | INP-ENSEEIHT (MF2E) — Mécanique des structures, essais matériaux & CAO
+                    Élève-ingénieur en alternance Energy Management @ CEA | Toulouse INP-ENSEEIHT (MF2E) — Mécanique des structures, essais matériaux & CAO
                   </p>
                   <p class="small" style="margin:0;">
-                    Toulouse, Occitanie, France · CEA · INP-ENSEEIHT
+                    Toulouse, Occitanie, France · CEA · Toulouse INP-ENSEEIHT
                   </p>
                 </div>
               </div>
@@ -2140,39 +2263,49 @@
               </div>
 
               <div class="interview-list">
+                <!-- Interview 1 -->
                 <article class="interview-row fade">
                   <div>
-                    <h3 class="h3">Entretien #1 — [Nom & Poste]</h3>
-                    <p><strong>Profil rencontré :</strong> [À COMPLÉTER]</p>
-                    <p><strong>Pourquoi cet échange :</strong> [À COMPLÉTER]</p>
-                    <p style="margin-bottom:0;"><strong>Ce que j’ai retenu :</strong> [À COMPLÉTER]</p>
+                    <span class="chip" style="margin-bottom:6px;">Matériaux & R&D</span>
+                    <h3 class="h3">David Palma-De-Barros — Ingénieur-chercheur en propriétés des matériaux (CEA)</h3>
+                    <p>
+                      <strong>Pourquoi cet échange :</strong> En complément de la mécanique des fluides et des structures, le comportement des matériaux est un pilier de l’ingénierie aérospatiale et énergétique. Je souhaitais mieux cerner l’étendue des métiers des matériaux et distinguer concrètement le rôle d’ingénieur-chercheur de celui de chercheur au sein du CEA.
+                    </p>
+                    <p style="margin-bottom:0;">
+                      <strong>Ce que j’ai retenu :</strong> L’ingénierie des matériaux est un domaine très vaste accessible par plusieurs portes d’entrée — la voie mécanique et mécanique des fluides, la chimie à l’échelle atomique ou encore la caractérisation électrique — selon le secteur visé. L’ingénieur de recherche travaille en étroite collaboration avec le chercheur tout en restant ancré dans le développement appliqué, les essais et les solutions concrètes, ce qui correspond pleinement au métier d’ingénieur que je vise.
+                    </p>
                   </div>
                   <div class="interview-visual">
                     <div class="interview-person-photo">
-                      <img src="/assets/interviews/person1.jpg" alt="Interlocuteur 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                      <span style="display:none;">Photo<br/>LinkedIn</span>
+                      <img src="/assets/interviews/person1.jpg" alt="David Palma-De-Barros" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <span style="display:none;">David<br/>Palma-De-Barros</span>
                     </div>
-                    <div class="interview-company-logo">
-                      <img src="/assets/interviews/company1.png" alt="Logo Entreprise 1" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                      <span style="display:none;">LOGO ENTREPRISE</span>
+                    <div class="interview-company-logo" title="CEA">
+                      <img src="/assets/interviews/company1.png" alt="CEA" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <span style="display:none;">${ceaLogoMiniSVG}</span>
                     </div>
                   </div>
                 </article>
 
+                <!-- Interview 2 -->
                 <article class="interview-row reverse fade">
                   <div>
-                    <h3 class="h3">Entretien #2 — [Nom & Poste]</h3>
-                    <p><strong>Profil rencontré :</strong> [À COMPLÉTER]</p>
-                    <p><strong>Pourquoi cet échange :</strong> [À COMPLÉTER]</p>
-                    <p style="margin-bottom:0;"><strong>Ce que j’ai retenu :</strong> [À COMPLÉTER]</p>
+                    <span class="chip" style="margin-bottom:6px;">Évolution de carrière & Matériaux structuraux</span>
+                    <h3 class="h3">Céline Leprêtre — Ingénieure matériaux structuraux (5e année post-diplôme)</h3>
+                    <p>
+                      <strong>Pourquoi cet échange :</strong> Ayant beaucoup apprécié mon stage de fin de DUT et traversant une période de réflexion avant d’obtenir mon alternance, je m’interrogeais sur la poursuite en école d’ingénieurs. L’expérience de Céline (5 ans après son diplôme) m’a apporté un recul précieux sur mes choix d’orientation.
+                    </p>
+                    <p style="margin-bottom:0;">
+                      <strong>Ce que j’ai retenu :</strong> Un poste de technicien ne correspondrait pas à mon tempérament : étant force de proposition et d’amélioration continue, les barrières hiérarchiques limitent souvent l’impact et la reconnaissance de ces initiatives (avec de forts écarts entre recherche publique et secteur privé). Le diplôme d’ingénieur facilite grandement les évolutions de carrière, et mon parcours technique (DUT Mesures Physiques et expériences laboratoire) constitue un atout différenciant majeur par rapport à un parcours prépa classique.
+                    </p>
                   </div>
                   <div class="interview-visual">
                     <div class="interview-person-photo">
-                      <img src="/assets/interviews/person2.jpg" alt="Interlocuteur 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                      <span style="display:none;">Photo<br/>LinkedIn</span>
+                      <img src="/assets/interviews/person2.jpg" alt="Céline Leprêtre" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <span style="display:none;">Céline<br/>Leprêtre</span>
                     </div>
                     <div class="interview-company-logo">
-                      <img src="/assets/interviews/company2.png" alt="Logo Entreprise 2" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
+                      <img src="/assets/interviews/company2.png" alt="Logo Entreprise" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
                       <span style="display:none;">LOGO ENTREPRISE</span>
                     </div>
                   </div>
@@ -2295,109 +2428,4 @@
           } else if (isProjectsList) {
             app.innerHTML = renderProjectsListHTML(lang);
           } else if (isCareer) {
-            app.innerHTML = renderCareerHTML(lang);
-          } else {
-            app.innerHTML = renderWelcomeHTML(lang);
-          }
-
-          updateInterface(lang);
-          setActive(hash);
-
-          renderFrame = requestAnimationFrame(() => {
-            renderFrame = null;
-            $$(".fade", app).forEach((element) => element.classList.add("show"));
-
-            if (isWelcome) {
-              enableTimeline();
-              enableScrollSpy();
-            }
-
-            if (isWelcome && sectionIds.includes(hash)) {
-              scrollToSection(hash);
-            } else {
-              scrollTop();
-            }
-          });
-        }
-
-        /* Événements UI */
-        themeBtn.addEventListener("click", () => {
-          const theme = root.dataset.theme === "light" ? "dark" : "light";
-          root.dataset.theme = theme;
-          savePreference("theme", theme);
-        });
-
-        burger.addEventListener("click", () => {
-          setMenuOpen(!menu.classList.contains("open"));
-        });
-
-        menu.addEventListener("click", (event) => {
-          if (event.target.closest("a")) setMenuOpen(false);
-        });
-
-        document.addEventListener("keydown", (event) => {
-          if (event.key === "Escape" && menu.classList.contains("open")) {
-            setMenuOpen(false);
-            burger.focus();
-          }
-        });
-
-        langSel.addEventListener("change", (event) => {
-          currentLang = event.target.value === "fr" ? "fr" : "en";
-          savePreference("lang", currentLang);
-          route();
-        });
-
-        function goWelcome(event) {
-          event.preventDefault();
-          setMenuOpen(false);
-
-          if (location.hash === "#welcome" || location.hash === "") {
-            scrollTop();
-            setActive("welcome");
-          } else {
-            location.hash = "#welcome";
-          }
-        }
-
-        $("#brand-home").addEventListener("click", goWelcome);
-        $("#nav-welcome").addEventListener("click", goWelcome);
-
-        function bindSectionClick(selector, targetId) {
-          $(selector).addEventListener("click", (event) => {
-            event.preventDefault();
-            setMenuOpen(false);
-
-            if (location.hash === "#" + targetId) {
-              scrollToSection(targetId);
-              setActive(targetId);
-            } else {
-              location.hash = "#" + targetId;
-            }
-          });
-        }
-
-        bindSectionClick("#nav-mobility", "mobility");
-        bindSectionClick("#nav-passions", "passions");
-        bindSectionClick("#nav-civic", "civic");
-
-        $("#nav-projects").addEventListener("click", (event) => {
-          if (location.hash === "#/projects") {
-            event.preventDefault();
-            scrollTop();
-          }
-        });
-
-        $("#nav-career").addEventListener("click", (event) => {
-          if (location.hash === "#/career") {
-            event.preventDefault();
-            scrollTop();
-          }
-        });
-
-        window.addEventListener("hashchange", route);
-        route();
-      })();
-    </script>
-  </body>
-</html>
+            app.innerHTML = render
