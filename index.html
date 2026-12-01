@@ -2428,4 +2428,109 @@
           } else if (isProjectsList) {
             app.innerHTML = renderProjectsListHTML(lang);
           } else if (isCareer) {
-            app.innerHTML = render
+            app.innerHTML = renderCareerHTML(lang);
+          } else {
+            app.innerHTML = renderWelcomeHTML(lang);
+          }
+
+          updateInterface(lang);
+          setActive(hash);
+
+          renderFrame = requestAnimationFrame(() => {
+            renderFrame = null;
+            $$(".fade", app).forEach((element) => element.classList.add("show"));
+
+            if (isWelcome) {
+              enableTimeline();
+              enableScrollSpy();
+            }
+
+            if (isWelcome && sectionIds.includes(hash)) {
+              scrollToSection(hash);
+            } else {
+              scrollTop();
+            }
+          });
+        }
+
+        /* Événements UI */
+        themeBtn.addEventListener("click", () => {
+          const theme = root.dataset.theme === "light" ? "dark" : "light";
+          root.dataset.theme = theme;
+          savePreference("theme", theme);
+        });
+
+        burger.addEventListener("click", () => {
+          setMenuOpen(!menu.classList.contains("open"));
+        });
+
+        menu.addEventListener("click", (event) => {
+          if (event.target.closest("a")) setMenuOpen(false);
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && menu.classList.contains("open")) {
+            setMenuOpen(false);
+            burger.focus();
+          }
+        });
+
+        langSel.addEventListener("change", (event) => {
+          currentLang = event.target.value === "fr" ? "fr" : "en";
+          savePreference("lang", currentLang);
+          route();
+        });
+
+        function goWelcome(event) {
+          event.preventDefault();
+          setMenuOpen(false);
+
+          if (location.hash === "#welcome" || location.hash === "") {
+            scrollTop();
+            setActive("welcome");
+          } else {
+            location.hash = "#welcome";
+          }
+        }
+
+        $("#brand-home").addEventListener("click", goWelcome);
+        $("#nav-welcome").addEventListener("click", goWelcome);
+
+        function bindSectionClick(selector, targetId) {
+          $(selector).addEventListener("click", (event) => {
+            event.preventDefault();
+            setMenuOpen(false);
+
+            if (location.hash === "#" + targetId) {
+              scrollToSection(targetId);
+              setActive(targetId);
+            } else {
+              location.hash = "#" + targetId;
+            }
+          });
+        }
+
+        bindSectionClick("#nav-mobility", "mobility");
+        bindSectionClick("#nav-passions", "passions");
+        bindSectionClick("#nav-civic", "civic");
+
+        $("#nav-projects").addEventListener("click", (event) => {
+          if (location.hash === "#/projects") {
+            event.preventDefault();
+            scrollTop();
+          }
+        });
+
+        $("#nav-career").addEventListener("click", (event) => {
+          if (location.hash === "#/career") {
+            event.preventDefault();
+            scrollTop();
+          }
+        });
+
+        window.addEventListener("hashchange", route);
+        route();
+      })();
+    </script>
+  </body>
+</html>
