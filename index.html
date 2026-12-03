@@ -35,9 +35,6 @@
         --n7-navy: #e2e8f0;
         --n7-blue: #38bdf8;
         --cea-red: #f43f5e;
-        --todo-bg: rgba(245, 158, 11, 0.12);
-        --todo-border: rgba(245, 158, 11, 0.55);
-        --todo-text: #fbbf24;
       }
 
       [data-theme="light"] {
@@ -53,9 +50,6 @@
         --n7-navy: #1d2746;
         --n7-blue: #0055a4;
         --cea-red: #e41b23;
-        --todo-bg: rgba(245, 158, 11, 0.09);
-        --todo-border: rgba(217, 119, 6, 0.5);
-        --todo-text: #b45309;
       }
 
       *,
@@ -338,22 +332,6 @@
         font-size: 12px;
         color: var(--muted);
         background: var(--elev);
-      }
-
-      /* Marqueur uniquement pour les éléments restant à compléter */
-      .todo-marker {
-        margin-top: 14px;
-        padding: 12px 14px;
-        border: 1px dashed var(--todo-border);
-        border-radius: 12px;
-        background: var(--todo-bg);
-        color: var(--todo-text);
-        font-size: 13.5px;
-      }
-
-      .todo-marker strong {
-        display: inline-block;
-        margin-bottom: 2px;
       }
 
       h1 {
@@ -1721,10 +1699,6 @@
                   <p>
                     Committed to applying teamwork, scientific outreach, and environmental responsibility to community-oriented initiatives alongside my engineering studies.
                   </p>
-                  <div class="todo-marker">
-                    <strong>[TO COMPLETE — Civic Engagement Details]:</strong><br />
-                    Describe your civic or associative initiative (organization, period, your concrete role, and actions carried out/planned).
-                  </div>
                 </div>
               </section>
             `;
@@ -1737,10 +1711,6 @@
                 <p>
                   Investissement dans des actions solidaires, environnementales ou de transmission scientifique en parallèle de mon parcours d’ingénieur.
                 </p>
-                <div class="todo-marker">
-                  <strong>[À COMPLÉTER — Détails de ton engagement citoyen] :</strong><br />
-                  Renseigne l’association ou l’action menée/prévue, la période et ton rôle concret.
-                </div>
               </div>
             </section>
           `;
@@ -1785,10 +1755,6 @@
                     <source src="/assets/elevator.mp4" type="video/mp4" />
                     ${t.home.videoFallback}
                   </video>
-                  <div class="todo-marker">
-                    <strong>[TO COMPLETE — Pitch Video]:</strong><br />
-                    Upload your 3-minute English video pitch to <code>/assets/elevator.mp4</code>.
-                  </div>
                 </div>
               </div>
             </section>
@@ -1986,7 +1952,7 @@
                       📄 Tailored Resume (EN)
                     </a>
                     <a class="btn" href="/assets/CV_Florentin_Joubert_FR.pdf" download>
-                      📄 CV (FR)
+                      📄 CV Adapté (FR)
                     </a>
                     <a class="btn" href="/assets/Cover_Letter_Florentin_Joubert_EN.pdf" download>
                       ✉️ Cover Letter (EN)
